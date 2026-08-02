@@ -1,4 +1,4 @@
-<!-- source=local:rmems-magere-brug-wiki-v1.md package=rmems/magere-brug tip=fe27f0e mirrored_by=Grok Build: Grok 4.5 (high) -->
+<!-- Cubic wiki source=rmems/magere-brug export=rmems-magere-brug-wiki-v1.md mirrored_by=Grok Build: Grok 4.5 (high) -->
 
 # Docker Infrastructure
 
@@ -112,8 +112,9 @@ Sources: [schemas/model_manifest.schema.json:278-297](https://github.com/rmems/m
 
 The `magere-brug` Docker infrastructure provides a standardized lab environment for quantization experiments. By strictly enforcing manifest schemas and providing a bridge between local CPU validation and downstream neuromorphic acceleration, it serves as the foundational registry for SAAQ research. Its design emphasizes reproducibility, enabling developers to track the complete lineage of an artifact from a high-precision source to a hardware-specific quantized model.
 
+
 ---
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: local:rmems-magere-brug-wiki-v1.md · package tip `fe27f0e` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `fe27f0e` (main @ 0.1.0)*

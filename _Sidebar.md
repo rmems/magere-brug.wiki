@@ -1,3 +1,5 @@
+<!-- Cubic wiki source=rmems/magere-brug export=rmems-magere-brug-wiki-v1.md mirrored_by=Grok Build: Grok 4.5 (high) -->
+
 **magere-brug**
 
 [Home](Home)
@@ -34,6 +36,7 @@
 - [Docker Infrastructure](Docker-Infrastructure)
 
 ---
+*Cubic AI Wiki*
 *Grok Build: Grok 4.5 (high)*
 *tip `fe27f0e`*
-*local:rmems-magere-brug-wiki-v1.md*
+*export `rmems-magere-brug-wiki-v1.md`*

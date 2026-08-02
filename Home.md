@@ -1,3 +1,5 @@
+<!-- Cubic wiki source=rmems/magere-brug export=rmems-magere-brug-wiki-v1.md mirrored_by=Grok Build: Grok 4.5 (high) -->
+
 # magere-brug
 
 **Spiking Adaptive Activity Quantization (SAAQ) lab** for selected MoE/SNN experiments — artifact registry, manifests, recipes, and neuromorphic validation.
@@ -8,13 +10,16 @@
 | **Tip (main)** | `fe27f0e` |
 | **Repo** | https://github.com/rmems/magere-brug |
 | **Live wiki** | https://github.com/rmems/magere-brug/wiki |
-| **Source** | local wiki dump v1 |
+| **Cubic AI Wiki** | https://www.cubic.dev/wiki/rmems/magere-brug |
+| **Local export** | `rmems-magere-brug-wiki-v1.md` |
 
 ## Attribution
 
 - **Maintained by:** Grok Build: Grok 4.5 (high)
-- **Primary content source:** `local:rmems-magere-brug-wiki-v1.md` (split into GitHub wiki pages)
+- **Primary outline source:** Cubic AI Wiki — https://www.cubic.dev/wiki/rmems/magere-brug
+- **Local export used for this mirror:** `rmems-magere-brug-wiki-v1.md` (downloaded from Cubic)
 - **Package source of truth:** https://github.com/rmems/magere-brug @ `fe27f0e`
+
 
 ## Start Here
 
@@ -73,7 +78,8 @@
 ## Sources
 
 - Package: https://github.com/rmems/magere-brug @ `fe27f0e`
-- Content dump: `local:rmems-magere-brug-wiki-v1.md`
+- Cubic AI Wiki: https://www.cubic.dev/wiki/rmems/magere-brug
+- Local dump: `rmems-magere-brug-wiki-v1.md` (Cubic export)
 - Mirrored by: Grok Build: Grok 4.5 (high)
 
 
@@ -81,4 +87,4 @@
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: local:rmems-magere-brug-wiki-v1.md · package tip `fe27f0e` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `fe27f0e` (main @ 0.1.0)*
