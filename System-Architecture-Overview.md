@@ -8,7 +8,7 @@
 
 The project scope includes the management of model manifests, SAAQ quantization recipes, calibration dataset configurations, and experiment tracking logs. It specifically provides the `magere-corinth-core` crate for SAAQ validation pipelines, which bridge spiking activity into dense embeddings for router context.
 
-Sources: [README.md:3-17](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/README.md#L3-L17), [AGENTS.md:7-14](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md#L7-L14)
+Sources: [README.md:3-17](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/README.md#L3-L17), [AGENTS.md:7-14](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L7-L14)
 
 ## Core Components and Registry System
 
@@ -26,7 +26,7 @@ The `Model Quantization Manifest` is the primary data structure, defining comple
 | **Generated Artifact**| Tracking for the output of quantization (status, path, checksum). |
 | **SAAQ Experiment** | Metrics for SAAQ-specific runs, including routing entropy and expert utilization. |
 
-Sources: [schemas/model_manifest.schema.json:7-270](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json#L7-L270), [crates/magere-cli/src/manifest.rs:5-135](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs#L5-L135)
+Sources: [schemas/model_manifest.schema.json:7-270](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json#L7-L270), [crates/magere-cli/src/manifest.rs:5-135](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L5-L135)
 
 ### Registry Workflow
 The system utilizes a CLI tool (`magere-cli`) to interact with the registry, allowing for validation, registration, and inspection of manifests.
@@ -77,7 +77,7 @@ graph TD
     ProjectionModes --> Output[Dense Embedding Vector]
 ```
 The `Projector` processes raw SNN data through feature construction before applying a specific projection mode to generate an embedding.
-Sources: [crates/magere-corinth-core/src/projector.rs:1-45](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/projector.rs#L1-L45), [crates/magere-corinth-core/src/types.rs:8-9](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs#L8-L9)
+Sources: [crates/magere-corinth-core/src/projector.rs:1-45](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L1-L45), [crates/magere-corinth-core/src/types.rs:8-9](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L8-L9)
 
 ### Projection Strategies
 The system supports multiple modes for aggregating spike activity:
@@ -87,7 +87,7 @@ The system supports multiple modes for aggregating spike activity:
 3.  **MembraneSnapshot**: Uses post-step membrane potentials for smooth gradient flow.
 4.  **SpikingTernary**: Uses GIF (Generalised Integrate-and-Fire) membrane integration to fire ternary spikes (-1.0, 0.0, 1.0).
 
-Sources: [crates/magere-corinth-core/src/projector.rs:9-15](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/projector.rs#L9-L15), [crates/magere-corinth-core/src/types.rs:125-131](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs#L125-L131)
+Sources: [crates/magere-corinth-core/src/projector.rs:9-15](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L9-L15), [crates/magere-corinth-core/src/types.rs:125-131](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L125-L131)
 
 ## Quantization Orchestration
 
@@ -126,7 +126,7 @@ The system relies on standardized types to ensure compatibility between the Rust
 
 `magere-brug` provides a structured environment for SAAQ quantization through a robust manifest and registry system. Its primary architectural value lies in the `Projector` component within `magere-corinth-core`, which enables the fusion of neuromorphic spiking data with standard ANN architectures. By tracking every stage of the quantization process—from source artifact format validation to generated artifact status—the system ensures reproducibility and traceability for complex MoE and SNN experiments.
 
-Sources: [README.md:5-13](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/README.md#L5-L13), [AGENTS.md:7-14](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md#L7-L14)
+Sources: [README.md:5-13](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/README.md#L5-L13), [AGENTS.md:7-14](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L7-L14)
 
 ### Rust Workspace and Dependencies
 
@@ -135,13 +135,13 @@ Sources: [README.md:5-13](https://github.com/rmems/magere-brug/blob/fe27f0e7190a
 
 The following files were used as context for generating this wiki page:
 
-- [Cargo.toml](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/Cargo.toml)
-- [crates/magere-bridge/Cargo.toml](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-bridge/Cargo.toml)
-- [crates/magere-cli/Cargo.toml](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/Cargo.toml)
-- [crates/magere-corinth-core/Cargo.toml](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/Cargo.toml)
-- [crates/magere-grok-process/Cargo.toml](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/Cargo.toml)
-- [README.md](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/README.md)
-- [AGENTS.md](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md)
+- [Cargo.toml](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/Cargo.toml)
+- [crates/magere-bridge/Cargo.toml](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-bridge/Cargo.toml)
+- [crates/magere-cli/Cargo.toml](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/Cargo.toml)
+- [crates/magere-corinth-core/Cargo.toml](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/Cargo.toml)
+- [crates/magere-grok-process/Cargo.toml](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/Cargo.toml)
+- [README.md](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/README.md)
+- [AGENTS.md](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md)
 </details>
 
 
@@ -149,4 +149,4 @@ The following files were used as context for generating this wiki page:
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `fe27f0e` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `9c899f9` (main @ 0.1.0)*

@@ -5,7 +5,7 @@
 Corinth Core serves as the central library for the Spiking Adaptive Activity Quantization (SAAQ) validation pipeline. It defines the foundational data structures, model configurations, and error handling mechanisms required to bridge CPU-only Spiking Neural Network (SNN) components with neuromorphic-ANN fusion processes. The module is designed to be pure CPU, intentionally excluding CUDA dependencies to ensure portability across environments without GPU toolkits.
 
 The core pipeline facilitates a data flow starting from `TelemetrySnapshot` through a `TelemetryEncoder`, resulting in spikes processed by a `SparseGifHiddenLayer`, projected into dense embeddings via a `Projector`, and finally calibrated using the `SnnLatentCalibrator`.
-Sources: [crates/magere-corinth-core/src/lib.rs:5-30](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/lib.rs#L5-L30)
+Sources: [crates/magere-corinth-core/src/lib.rs:5-29](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/lib.rs#L5-L29)
 
 ## Data Models and Core Types
 
@@ -22,7 +22,7 @@ Corinth Core supports a wide range of model families, primarily focusing on Mixt
 | `Nemotron` | `nemotron` | NVIDIA Nemotron models |
 | `Zaya` | `zaya` | Zaya architecture |
 
-Sources: [crates/magere-corinth-core/src/types.rs:10-75](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs#L10-L75)
+Sources: [crates/magere-corinth-core/src/types.rs:10-75](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L10-L75)
 
 ### Runtime Configuration
 The `ModelConfig` struct governs the execution of the hybrid quantization pipeline, specifying checkpoint formats, routing modes, and projection strategies.
@@ -41,7 +41,7 @@ pub struct ModelConfig {
     pub gpu_routing_telemetry_path: Option<PathBuf>,
 }
 ```
-Sources: [crates/magere-corinth-core/src/types.rs:104-121](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs#L104-L121)
+Sources: [crates/magere-corinth-core/src/types.rs:104-121](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L104-L121)
 
 ### Telemetry and Latent Snapshots
 Telemetry is captured via `TelemetrySnapshot`, which includes hardware metrics like GPU temperature and power. This data is transformed into `SnnLatentSnapshot` during calibration, adding SNN-specific metrics such as population firing rates and routing entropy.
@@ -65,7 +65,7 @@ classDiagram
     TelemetrySnapshot ..> SnnLatentSnapshot : Calibrated into
 ```
 The `thermal_stress` calculation provides a clamped metric based on GPU temperature, used to seed deterministic spike patterns.
-Sources: [crates/magere-corinth-core/src/types.rs:81-98](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs#L81-L98), [crates/magere-corinth-core/src/latent.rs:19-41](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/latent.rs#L19-L41)
+Sources: [crates/magere-corinth-core/src/types.rs:81-98](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L81-L98), [crates/magere-corinth-core/src/latent.rs:19-41](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/latent.rs#L19-L41)
 
 ## Projection and Embedding Logic
 
@@ -79,7 +79,7 @@ The behavior of the projector is determined by the `ProjectionMode`, which defin
 *   **MembraneSnapshot**: Uses post-step membrane potentials for smooth gradient flow.
 *   **SpikingTernary**: Uses GIF (Generalised Integrate-and-Fire) membrane integration to fire ternary spikes (-1, 0, 1).
 
-Sources: [crates/magere-corinth-core/src/projector.rs:1-30](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/projector.rs#L1-L30), [crates/magere-corinth-core/src/types.rs:141-148](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs#L141-L148)
+Sources: [crates/magere-corinth-core/src/projector.rs:1-30](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L1-L30), [crates/magere-corinth-core/src/types.rs:141-148](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L141-L148)
 
 ### Projection Workflow
 The projector builds a feature vector from firing rates, temporal histograms, membrane potentials, and adaptive bank potentials (Izhikevich neurons).
@@ -98,7 +98,7 @@ flowchart TD
     Ternary --> Out
 ```
 The `SpikingTernary` mode incorporates a "reset-with-refractory" mechanism where the membrane potential is adjusted by the threshold value upon firing a spike.
-Sources: [crates/magere-corinth-core/src/projector.rs:136-248](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/projector.rs#L136-L248)
+Sources: [crates/magere-corinth-core/src/projector.rs:136-248](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L136-L248)
 
 ## Latent Calibration and SAAQ Rules
 
@@ -109,7 +109,7 @@ Two primary rules are implemented for updating quantization targets:
 1.  **LegacyV1_0**: A linear combination of activity pressure, membrane pressure, and routing entropy.
 2.  **SaaqV1_5SqrtRate**: An updated rule utilizing the square root of the average population firing rate: `0.0573 * sqrt(rate) + 0.496 * prev_delta_q`.
 
-Sources: [crates/magere-corinth-core/src/latent.rs:13-17](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/latent.rs#L13-L17), [crates/magere-corinth-core/src/latent.rs:77-92](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/latent.rs#L77-L92)
+Sources: [crates/magere-corinth-core/src/latent.rs:13-17](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/latent.rs#L13-L17), [crates/magere-corinth-core/src/latent.rs:77-92](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/latent.rs#L77-L92)
 
 ### Dual Calibration
 The `SnnDualLatentCalibrator` runs both SAAQ rules in parallel. This allows researchers to compare trajectories against the same input stream without run-to-run noise.
@@ -126,7 +126,7 @@ sequenceDiagram
     Note over C: Merge into single Snapshot
     C-->>User: SnnLatentSnapshot (both rules)
 ```
-Sources: [crates/magere-corinth-core/src/latent.rs:163-205](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/latent.rs#L163-L205)
+Sources: [crates/magere-corinth-core/src/latent.rs:163-205](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/latent.rs#L163-L205)
 
 ## Error Handling
 
@@ -141,11 +141,11 @@ Corinth Core implements a centralized error handling strategy using the `thiserr
 | `RouterForward(String)` | Errors specific to the routing logic, such as missing expert weights. |
 | `WeightLoad(String)` | Failures when loading weights from the external spine (e.g., from Julia). |
 
-Sources: [crates/magere-corinth-core/src/error.rs:10-35](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/error.rs#L10-L35)
+Sources: [crates/magere-corinth-core/src/error.rs:10-35](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/error.rs#L10-L35)
 
 ### Result Alias
 The crate defines a convenience `Result` type: `pub type Result<T> = std::result::Result<T, HybridError>;`. This is used throughout the library to provide consistent diagnostic messages across the CPU-only SNN pipeline.
-Sources: [crates/magere-corinth-core/src/error.rs:37](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/error.rs#L37)
+Sources: [crates/magere-corinth-core/src/error.rs:37](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/error.rs#L37)
 
 ## Summary
 
@@ -161,13 +161,13 @@ Corinth Core provides the essential infrastructure for the SAAQ lab, ensuring th
 
 The following files were used as context for generating this wiki page:
 
-- [crates/magere-grok-process/src/manifest.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/manifest.rs)
-- [crates/magere-grok-process/src/lib.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/lib.rs)
-- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs)
-- [manifests/examples/grok-1-future-plan.json](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/manifests/examples/grok-1-future-plan.json)
-- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json)
-- [crates/magere-cli/src/main.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/main.rs)
-- [AGENTS.md](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md)
+- [crates/magere-grok-process/src/manifest.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs)
+- [crates/magere-grok-process/src/lib.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/lib.rs)
+- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs)
+- [manifests/examples/grok-1-future-plan.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/manifests/examples/grok-1-future-plan.json)
+- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json)
+- [crates/magere-cli/src/main.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs)
+- [AGENTS.md](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md)
 </details>
 
 
@@ -175,4 +175,4 @@ The following files were used as context for generating this wiki page:
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `fe27f0e` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `9c899f9` (main @ 0.1.0)*

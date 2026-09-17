@@ -6,7 +6,7 @@ Cloud Model Integration in `magere-brug` allows the Spiking Adaptive Activity Qu
 
 The integration primarily serves as a metadata registry for recording candidate models in experiment manifests and ensuring "fail-fast" behavior during runtime if required cloud environment variables are missing. While many entries are currently documentation-only stubs, the system defines a rigorous structure for provider requirements and security validation.
 
-Sources: [crates/magere-corinth-core/src/types.rs:160-166](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs#L160-L166), [AGENTS.md:5-9](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md#L5-L9), [configs/models/cloud/openai-compat.json:4-10](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/configs/models/cloud/openai-compat.json#L4-L10)
+Sources: [crates/magere-corinth-core/src/types.rs:160-166](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L160-L166), [AGENTS.md:5-9](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L5-L9), [configs/models/cloud/openai-compat.json:4-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/configs/models/cloud/openai-compat.json#L4-L10)
 
 ## Architecture and Data Structures
 
@@ -43,7 +43,7 @@ classDiagram
     CloudModelSpec --> ModelArchitectureClass
 ```
 This diagram illustrates the metadata structure used to track cloud models and verify environment readiness.
-Sources: [crates/magere-corinth-core/src/types.rs:167-194](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs#L167-L194)
+Sources: [crates/magere-corinth-core/src/types.rs:167-194](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L167-L194)
 
 ### Data Fields Summary
 
@@ -55,7 +55,7 @@ Sources: [crates/magere-corinth-core/src/types.rs:167-194](https://github.com/rm
 | `required_env_vars` | Vec\<String\> | Environment variables required for execution (e.g., API keys). |
 | `target` | Enum | Set to `cloud` for integrated remote models. |
 
-Sources: [crates/magere-corinth-core/src/types.rs:172-192](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs#L172-L192), [configs/models/cloud/openai-compat.json:14-23](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/configs/models/cloud/openai-compat.json#L14-L23)
+Sources: [crates/magere-corinth-core/src/types.rs:172-192](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L172-L192), [configs/models/cloud/openai-compat.json:14-23](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/configs/models/cloud/openai-compat.json#L14-L23)
 
 ## Provider Integrations
 
@@ -69,7 +69,7 @@ The system supports multiple cloud backends, each defined via JSON configuration
 | OpenAI Compatible | `openai-compat` | `OPENAI_API_KEY`, `OPENAI_API_BASE` |
 | Google Vertex AI | `vertex-ai` | `GOOGLE_APPLICATION_CREDENTIALS`, `GCP_PROJECT_ID` |
 
-Sources: [configs/models/cloud/nvcf-nim.json:1-10](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/configs/models/cloud/nvcf-nim.json#L1-L10), [configs/models/cloud/openai-compat.json:1-15](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/configs/models/cloud/openai-compat.json#L1-L15), [configs/models/cloud/vertex-ai.json:1-25](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/configs/models/cloud/vertex-ai.json#L1-L25)
+Sources: [configs/models/cloud/nvcf-nim.json:1-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/configs/models/cloud/nvcf-nim.json#L1-L10), [configs/models/cloud/openai-compat.json:1-15](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/configs/models/cloud/openai-compat.json#L1-L15), [configs/models/cloud/vertex-ai.json:1-25](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/configs/models/cloud/vertex-ai.json#L1-L25)
 
 ### Validation Logic
 
@@ -88,7 +88,7 @@ flowchart TD
     IsCloud -- No --> Generic[Standard JSON Validation]
 ```
 This flow represents the security assertions made during the build and validation phase for cloud configuration files.
-Sources: [scripts/validate_configs.py:100-145](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/validate_configs.py#L100-L145)
+Sources: [scripts/validate_configs.py:100-145](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/scripts/validate_configs.py#L100-L145)
 
 ## Environment and Security
 
@@ -103,14 +103,14 @@ impl CloudModelSpec {
     }
 }
 ```
-Sources: [crates/magere-corinth-core/src/types.rs:196-202](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs#L196-L202)
+Sources: [crates/magere-corinth-core/src/types.rs:196-202](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L196-L202)
 
 ### Security Constraints
 1. **Requires Secrets:** Active cloud configurations must have `requires_secrets: true` unless they are local providers (e.g., `local-vllm`).
 2. **Environment Isolation:** Credential values themselves never appear in manifests or artifacts; only the variable names are recorded.
 3. **Documentation Stubs:** Stubs are globally disabled (`enabled: false`) and marked as `stub: true` to prevent unintended activation.
 
-Sources: [scripts/validate_configs.py:126-145](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/validate_configs.py#L126-L145), [configs/models/cloud/openai-compat.json:2-10](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/configs/models/cloud/openai-compat.json#L2-L10)
+Sources: [scripts/validate_configs.py:126-145](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/scripts/validate_configs.py#L126-L145), [configs/models/cloud/openai-compat.json:2-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/configs/models/cloud/openai-compat.json#L2-L10)
 
 ## Summary
 
@@ -123,13 +123,13 @@ Cloud Model Integration provides a standardized framework for incorporating remo
 
 The following files were used as context for generating this wiki page:
 
-- [configs/models/cloud/local-llamacpp.json](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/configs/models/cloud/local-llamacpp.json)
-- [configs/models/cloud/local-vllm.json](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/configs/models/cloud/local-vllm.json)
-- [crates/magere-corinth-core/src/types.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs)
-- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json)
-- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs)
-- [configs/models/batch-a-gguf-routing.json](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/configs/models/batch-a-gguf-routing.json)
-- [AGENTS.md](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md)
+- [configs/models/cloud/local-llamacpp.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/configs/models/cloud/local-llamacpp.json)
+- [configs/models/cloud/local-vllm.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/configs/models/cloud/local-vllm.json)
+- [crates/magere-corinth-core/src/types.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs)
+- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json)
+- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs)
+- [configs/models/batch-a-gguf-routing.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/configs/models/batch-a-gguf-routing.json)
+- [AGENTS.md](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md)
 </details>
 
 
@@ -137,4 +137,4 @@ The following files were used as context for generating this wiki page:
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `fe27f0e` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `9c899f9` (main @ 0.1.0)*

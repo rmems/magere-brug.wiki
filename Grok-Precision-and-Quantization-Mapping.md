@@ -6,7 +6,7 @@ Grok Precision and Quantization Mapping is a core component of the `magere-grok-
 
 The mapping logic is driven by the `xai-dissect` schema v1, which defines how specific tensors are handled during the quantization process. This includes maintaining high-precision tiers for critical components like routers and normalization layers while mapping expert weights to ternary SNN candidates to maximize efficiency in neuromorphic inference environments like the Myelin Accelerator.
 
-Sources: [crates/magere-grok-process/src/lib.rs:5-10](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/lib.rs#L5-L10), [crates/magere-grok-process/src/manifest.rs:4-7](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/manifest.rs#L4-L7), [manifests/examples/grok-1-future-plan.json:52-60](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/manifests/examples/grok-1-future-plan.json#L52-L60)
+Sources: [crates/magere-grok-process/src/lib.rs:5-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/lib.rs#L5-L10), [crates/magere-grok-process/src/manifest.rs:4-7](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs#L4-L7), [manifests/examples/grok-1-future-plan.json:52-60](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/manifests/examples/grok-1-future-plan.json#L52-L60)
 
 ## Quantization Architecture and Data Flow
 
@@ -25,7 +25,7 @@ flowchart TD
     G --> H[Myelin Accelerator]
 ```
 The diagram shows the transformation of weights from a Grok checkpoint into the GOZ1 format based on manifest instructions.
-Sources: [crates/magere-grok-process/src/lib.rs:7-10](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/lib.rs#L7-L10), [crates/magere-grok-process/src/manifest.rs:10-19](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/manifest.rs#L10-L19)
+Sources: [crates/magere-grok-process/src/lib.rs:7-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/lib.rs#L7-L10), [crates/magere-grok-process/src/manifest.rs:10-19](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs#L10-L19)
 
 ## Manifest Configuration and Precision Tiers
 
@@ -40,7 +40,7 @@ The manifest defines global defaults for different parts of the Grok architectur
 | **Normalization** | `fp16` | Numerical stability; standard normalization is sensitive to low bit-widths. |
 | **Experts** | `ternary_snn` | Efficiency; majority of parameters are mapped to sparse ternary events. |
 
-Sources: [crates/magere-grok-process/src/manifest.rs:43-47](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/manifest.rs#L43-L47), [crates/magere-grok-process/src/manifest.rs:114-118](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/manifest.rs#L114-L118)
+Sources: [crates/magere-grok-process/src/manifest.rs:43-47](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs#L43-L47), [crates/magere-grok-process/src/manifest.rs:114-118](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs#L114-L118)
 
 ### Precision Selection Data Structures
 The engine uses specific structures to determine if a tensor should be processed or bypassed:
@@ -48,7 +48,7 @@ The engine uses specific structures to determine if a tensor should be processed
 *   `Fp16Entry`: Tensors designated for FP16 passthrough to maintain stability (e.g., `norm`).
 *   `TernaryCandidate`: Tensors identified by block and slot as candidates for 2-bit ternary encoding.
 
-Sources: [crates/magere-grok-process/src/manifest.rs:50-70](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/manifest.rs#L50-L70)
+Sources: [crates/magere-grok-process/src/manifest.rs:50-70](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs#L50-L70)
 
 ## Quantization Methods and Metadata
 
@@ -65,7 +65,7 @@ The quantization mapping is tracked via the `Quantization` and `GeneratedArtifac
   "calibration_config_path": "/configs/quantization/ternary_grok1_reasoning.json"
 }
 ```
-Sources: [manifests/examples/grok-1-future-plan.json:41-46](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/manifests/examples/grok-1-future-plan.json#L41-L46), [crates/magere-cli/src/manifest.rs:102-111](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs#L102-L111)
+Sources: [manifests/examples/grok-1-future-plan.json:42-47](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/manifests/examples/grok-1-future-plan.json#L42-L47), [crates/magere-cli/src/manifest.rs:102-111](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L102-L111)
 
 ### Backend Compatibility Matrix
 Mapping also considers the target hardware or software backend. For Grok-class models, compatibility is primarily focused on neuromorphic kernels.
@@ -84,7 +84,7 @@ classDiagram
     BackendStatus <|-- MyelinAccelerator
 ```
 The relationship between backend support and the specific kernel types required for Grok quantization.
-Sources: [crates/magere-cli/src/manifest.rs:114-120](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs#L114-L120), [manifests/examples/grok-1-future-plan.json:52-60](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/manifests/examples/grok-1-future-plan.json#L52-L60)
+Sources: [crates/magere-cli/src/manifest.rs:145-150](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L145-L150), [manifests/examples/grok-1-future-plan.json:52-60](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/manifests/examples/grok-1-future-plan.json#L52-L60)
 
 ## Implementation Details: Manifest Validation
 
@@ -116,12 +116,12 @@ pub fn parse_manifest_bytes(bytes: &[u8]) -> Result<DissectManifest> {
     Ok(manifest)
 }
 ```
-Sources: [crates/magere-grok-process/src/manifest.rs:73-89](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/manifest.rs#L73-L89)
+Sources: [crates/magere-grok-process/src/manifest.rs:73-89](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs#L73-L89)
 
 ## Summary
 Grok Precision and Quantization Mapping serves as the blueprint for transforming massive Grok-1 checkpoints into efficient formats. By utilizing a manifest-driven approach, it ensures that critical routing and normalization weights remain at high precision while aggressively quantizing MoE experts to 2-bit ternary formats. This hybrid mapping is essential for the Spiking Adaptive Activity Quantization (SAAQ) experiments conducted within the `magere-brug` lab.
 
-Sources: [crates/magere-grok-process/src/lib.rs:5-10](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/lib.rs#L5-L10), [AGENTS.md:5-10](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md#L5-L10)
+Sources: [crates/magere-grok-process/src/lib.rs:5-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/lib.rs#L5-L10), [AGENTS.md:5-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L5-L10)
 
 ### Grok Stream Handlers and Weight Packing
 
@@ -130,12 +130,12 @@ Sources: [crates/magere-grok-process/src/lib.rs:5-10](https://github.com/rmems/m
 
 The following files were used as context for generating this wiki page:
 
-- [crates/magere-grok-process/src/lib.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/lib.rs)
-- [crates/magere-grok-process/src/manifest.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/manifest.rs)
-- [crates/magere-grok-process/Cargo.toml](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/Cargo.toml)
-- [AGENTS.md](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md)
-- [manifests/examples/grok-1-future-plan.json](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/manifests/examples/grok-1-future-plan.json)
-- [README.md](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/README.md)
+- [crates/magere-grok-process/src/lib.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/lib.rs)
+- [crates/magere-grok-process/src/manifest.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs)
+- [crates/magere-grok-process/Cargo.toml](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/Cargo.toml)
+- [AGENTS.md](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md)
+- [manifests/examples/grok-1-future-plan.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/manifests/examples/grok-1-future-plan.json)
+- [README.md](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/README.md)
 </details>
 
 
@@ -143,4 +143,4 @@ The following files were used as context for generating this wiki page:
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `fe27f0e` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `9c899f9` (main @ 0.1.0)*

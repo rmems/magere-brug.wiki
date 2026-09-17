@@ -6,7 +6,7 @@ The Docker infrastructure within `magere-brug` serves as the deployment and pack
 
 This infrastructure encapsulates the logic for managing model metadata, tracking SAAQ experiment recipes, and providing calibration configurations. While the lab itself focuses on CPU-based validation via `magere-corinth-core`, the Docker setup is designed to interface with broader neuromorphic inference pipelines, such as `myelin-accelerator` and the `agoge-forger` training framework.
 
-Sources: [AGENTS.md:3-10](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md#L3-L10), [README.md:3-10](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/README.md#L3-L10)
+Sources: [AGENTS.md:3-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L3-L10), [README.md:3-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/README.md#L3-L10)
 
 ## Service Architecture and Lifecycle
 
@@ -35,7 +35,7 @@ flowchart TD
     Artifacts --> Benchmark[Benchmark Linkage]
 ```
 The infrastructure manages the transitions between "planned", "running", and "success/failed" states for artifacts.
-Sources: [schemas/model_manifest.schema.json:173-180](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json#L173-L180), [crates/magere-cli/src/manifest.rs:250-285](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs#L250-L285)
+Sources: [schemas/model_manifest.schema.json:173-180](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json#L173-L180), [crates/magere-cli/src/manifest.rs:250-285](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L250-L285)
 
 ## Manifest and Metadata Management
 
@@ -53,7 +53,7 @@ The infrastructure supports both `dense` and `moe` (Mixture-of-Experts) architec
 | **Deepseek** | `deepseek` | MoE |
 | **Zaya** | `zaya` | Dense |
 
-Sources: [schemas/model_manifest.schema.json:54-94](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json#L54-L94), [crates/magere-corinth-core/src/types.rs:12-45](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs#L12-L45)
+Sources: [schemas/model_manifest.schema.json:54-94](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json#L54-L94), [crates/magere-corinth-core/src/types.rs:12-45](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L12-L45)
 
 ### Validation Logic
 The Rust-based `magere-cli` (inside the container) performs strict validation on manifests before they are registered in the registry.
@@ -74,7 +74,7 @@ sequenceDiagram
     end
     CLI-->>User: Validation Success/Error
 ```
-Sources: [crates/magere-cli/src/manifest.rs:149-180](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs#L149-L180), [crates/magere-cli/src/main.rs:77-87](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/main.rs#L77-L87)
+Sources: [crates/magere-cli/src/manifest.rs:149-180](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L149-L180), [crates/magere-cli/src/main.rs:88-98](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs#L88-L98)
 
 ## Execution Targets and Compatibility
 
@@ -85,7 +85,7 @@ Models are classified into two primary targets to determine how the infrastructu
 *   **Local:** Executed within the `magere-brug` environment using `magere-corinth-core`.
 *   **Cloud:** Delegate execution to external providers (e.g., `openai-compat` stubs). The infrastructure records these candidates but requires environment variables (e.g., `OPENAI_API_KEY`) for activation.
 
-Sources: [crates/magere-corinth-core/src/types.rs:188-196](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs#L188-L196), [configs/models/cloud/openai-compat.json:7-25](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/configs/models/cloud/openai-compat.json#L7-L25)
+Sources: [crates/magere-corinth-core/src/types.rs:188-196](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L188-L196), [configs/models/cloud/openai-compat.json:7-25](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/configs/models/cloud/openai-compat.json#L7-L25)
 
 ### Backend Support Matrix
 The infrastructure tracks compatibility across multiple quantization and inference backends:
@@ -94,7 +94,7 @@ The infrastructure tracks compatibility across multiple quantization and inferen
 *   **ternary/goz1:** Pack formats tracked for generated artifacts (AWQ/GPTQ removed).
 *   **myelin_accelerator:** The target for SAAQ, ternary, and binary kernel types.
 
-Sources: [schemas/model_manifest.schema.json:200-260](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json#L200-L260), [crates/magere-corinth-core/src/types.rs:72-82](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs#L72-L82)
+Sources: [schemas/model_manifest.schema.json:200-260](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json#L200-L260), [crates/magere-corinth-core/src/types.rs:72-82](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L72-L82)
 
 ## SAAQ Validation Pipeline
 
@@ -106,7 +106,7 @@ Experiments are defined by their `saaq_version` and `telemetry_source`. The syst
 *   **Entropy Score:** The routing diversity of the model.
 *   **Load Balance Score:** How evenly tasks are distributed across experts.
 
-Sources: [schemas/model_manifest.schema.json:278-297](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json#L278-L297), [crates/magere-corinth-core/src/types.rs:56-66](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs#L56-L66)
+Sources: [schemas/model_manifest.schema.json:398-412](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json#L398-L412), [crates/magere-corinth-core/src/types.rs:56-65](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L56-L65)
 
 ## Conclusion
 
@@ -117,4 +117,4 @@ The `magere-brug` Docker infrastructure provides a standardized lab environment 
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `fe27f0e` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `9c899f9` (main @ 0.1.0)*

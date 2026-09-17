@@ -7,7 +7,7 @@
 | | |
 |--|--|
 | **Repo** | https://github.com/rmems/magere-brug |
-| **Package tip** | `fe27f0e` (v0.1.0) |
+| **Package tip** | `9c899f9` (v0.1.0) |
 | **Cubic AI Wiki** | [https://www.cubic.dev/wiki/rmems/magere-brug](https://www.cubic.dev/wiki/rmems/magere-brug) |
 | **Local export** | `rmems-magere-brug-wiki-v1.md` |
 | **Maintained by** | Grok Build: Grok 4.5 (high) |
@@ -34,4 +34,4 @@ Owns artifact registry, SAAQ recipes, calibration config, experiment logs, and C
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `fe27f0e` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `9c899f9` (main @ 0.1.0)*

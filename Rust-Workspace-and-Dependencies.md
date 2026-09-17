@@ -8,7 +8,7 @@ The `magere-brug` project is structured as a Rust workspace, serving as a Spikin
 
 The workspace architecture promotes modularity by separating the Command Line Interface (CLI), core SNN logic, and specialized model processing (such as Grok-1 logic) into distinct crates. This design ensures that shared dependencies are managed centrally at the workspace level while allowing individual crates to define their specific requirements.
 
-Sources: [README.md:1-5](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/README.md#L1-L5), [AGENTS.md:5-10](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md#L5-L10), [Cargo.toml:1-5](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/Cargo.toml#L1-L5)
+Sources: [README.md:1-5](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/README.md#L1-L5), [AGENTS.md:5-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L5-L10), [Cargo.toml:1-5](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/Cargo.toml#L1-L5)
 
 ## Workspace Structure
 
@@ -42,7 +42,7 @@ flowchart TD
 ```
 The diagram above illustrates the relationship between the workspace root and its constituent crates, each serving a specific role in the SAAQ pipeline.
 
-Sources: [Cargo.toml:1-12](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/Cargo.toml#L1-L12), [README.md:12-20](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/README.md#L12-L20), [AGENTS.md:12-25](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md#L12-L25)
+Sources: [Cargo.toml:1-12](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/Cargo.toml#L1-L12), [README.md:12-20](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/README.md#L12-L20), [AGENTS.md:12-25](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L12-L25)
 
 ### Core Workspace Configuration
 
@@ -55,7 +55,7 @@ The root `Cargo.toml` defines the workspace members and uses `resolver = "3"`. I
 | License | Apache-2.0 OR MIT |
 | Repository | https://github.com/rmems/magere-brug |
 
-Sources: [Cargo.toml:1-12](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/Cargo.toml#L1-L12)
+Sources: [Cargo.toml:1-12](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/Cargo.toml#L1-L12)
 
 ## Dependency Management
 
@@ -74,20 +74,20 @@ Common utilities for serialization, error handling, and tracing are shared acros
 | `clap` | 4.6.1 | `derive` | CLI argument parsing |
 | `jsonschema` | 0.46.5 | - | Manifest validation |
 
-Sources: [Cargo.toml:14-26](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/Cargo.toml#L14-L26)
+Sources: [Cargo.toml:14-24](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/Cargo.toml#L14-L24)
 
 ### Crate-Specific Dependencies
 
 Each crate identifies specific requirements that are not global to the workspace:
 
 *   **`magere-cli`**: Requires `camino` for UTF-8 paths and `chrono` for manifest timestamps.
-    *   Sources: [crates/magere-cli/Cargo.toml:11-20](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/Cargo.toml#L11-L20)
+    *   Sources: [crates/magere-cli/Cargo.toml:11-20](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/Cargo.toml#L11-L20)
 *   **`magere-bridge`**: Utilizes `blake3` for hashing and `schemars` for JSON schema generation.
-    *   Sources: [crates/magere-bridge/Cargo.toml:6-17](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-bridge/Cargo.toml#L6-L17)
+    *   Sources: [crates/magere-bridge/Cargo.toml:6-17](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-bridge/Cargo.toml#L6-L17)
 *   **`magere-corinth-core`**: Focuses on the CPU-only SNN pipeline, inheriting basic workspace dependencies without additional unique external crates in its manifest.
-    *   Sources: [crates/magere-corinth-core/Cargo.toml:7-12](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/Cargo.toml#L7-L12)
+    *   Sources: [crates/magere-corinth-core/Cargo.toml:7-12](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/Cargo.toml#L7-L12)
 *   **`magere-grok-process`**: Re-implements Grok-1 quantization logic, inheriting `serde` and `thiserror` from the workspace.
-    *   Sources: [crates/magere-grok-process/Cargo.toml:7-12](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/Cargo.toml#L7-L12)
+    *   Sources: [crates/magere-grok-process/Cargo.toml:7-12](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/Cargo.toml#L7-L12)
 
 ## Crate Functional Overview
 
@@ -95,15 +95,15 @@ The workspace is divided into functional layers, ranging from user-facing tools 
 
 ### magere-cli (Binary Crate)
 The primary entry point for users. It provides tools for validating manifests, registering models in the artifact registry, and verifying checksums. It depends on `clap` for command definitions and `miette` for diagnostic output.
-Sources: [crates/magere-cli/Cargo.toml:5-20](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/Cargo.toml#L5-L20)
+Sources: [crates/magere-cli/Cargo.toml:5-20](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/Cargo.toml#L5-L20)
 
 ### magere-corinth-core (Library Crate)
 Contains the "Proven CPU-only SNN pipeline components." This module is responsible for the SAAQ validation pipeline, including `TelemetrySnapshot`, `Projector`, and adaptive activity quantization logic.
-Sources: [crates/magere-corinth-core/Cargo.toml:1-6](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/Cargo.toml#L1-L6), [AGENTS.md:16-20](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md#L16-L20)
+Sources: [crates/magere-corinth-core/Cargo.toml:1-6](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/Cargo.toml#L1-L6), [AGENTS.md:16-20](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L16-L20)
 
 ### magere-grok-process (Library Crate)
 A specialized engine for Grok-1 quantization. It follows the `GPL-3.0-or-later` license, distinguishing it from the Apache/MIT license used by the rest of the workspace.
-Sources: [crates/magere-grok-process/Cargo.toml:1-6](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/Cargo.toml#L1-L6)
+Sources: [crates/magere-grok-process/Cargo.toml:1-6](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/Cargo.toml#L1-L6)
 
 ## Summary of Rust Tooling
 
@@ -112,7 +112,7 @@ The project enforces code quality through standard Rust tooling as defined in th
 *   `cargo clippy`: Used with `--all-targets` and `-D warnings` to enforce strict linting.
 *   `cargo test`: Executes the test suite across all workspace members.
 
-Sources: [AGENTS.md:40-44](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md#L40-L44), [README.md:27-30](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/README.md#L27-L30)
+Sources: [AGENTS.md:40-44](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L40-L44), [README.md:27-30](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/README.md#L27-L30)
 
 
 ## Backend Systems
@@ -124,13 +124,13 @@ Sources: [AGENTS.md:40-44](https://github.com/rmems/magere-brug/blob/fe27f0e7190
 
 The following files were used as context for generating this wiki page:
 
-- [crates/magere-bridge/src/main.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-bridge/src/main.rs)
-- [crates/magere-cli/src/main.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/main.rs)
-- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs)
-- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json)
-- [crates/magere-corinth-core/src/lib.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/lib.rs)
-- [crates/magere-corinth-core/src/types.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs)
-- [AGENTS.md](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md)
+- [crates/magere-bridge/src/main.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-bridge/src/main.rs)
+- [crates/magere-cli/src/main.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs)
+- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs)
+- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json)
+- [crates/magere-corinth-core/src/lib.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/lib.rs)
+- [crates/magere-corinth-core/src/types.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs)
+- [AGENTS.md](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md)
 </details>
 
 
@@ -138,4 +138,4 @@ The following files were used as context for generating this wiki page:
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `fe27f0e` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `9c899f9` (main @ 0.1.0)*

@@ -5,7 +5,7 @@
 The CLI Manifest Management and Checksum system in `magere-brug` serves as the primary interface for managing, validating, and registering model artifacts within the Spiking Adaptive Activity Quantization (SAAQ) lab environment. It ensures that model metadata, quantization recipes, and experiment logs are tracked consistently across the artifact registry.
 
 The core of this system is the `magere-cli` crate, which provides a structured way to handle JSON-based model manifests. These manifests define the identity, architecture, and artifact status of models, while the checksum component provides integrity verification for large model files. This infrastructure is critical for the project's goal of preparing and tracking SAAQ quantization experiments.
-Sources: [AGENTS.md:3-8](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md#L3-L8), [crates/magere-cli/src/main.rs:11-15](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/main.rs#L11-L15)
+Sources: [AGENTS.md:3-8](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L3-L8), [crates/magere-cli/src/main.rs:12-16](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs#L12-L16)
 
 ## CLI Architecture and Commands
 
@@ -34,11 +34,11 @@ flowchart TD
     VER --> CSUM[Checksum Verification]
     CSUM --> FILE[Artifact File]
 ```
-Sources: [crates/magere-cli/src/main.rs:17-64](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/main.rs#L17-L64)
+Sources: [crates/magere-cli/src/main.rs:17-64](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs#L17-L64)
 
 ### Data Flow for Manifest Processing
 When a command is executed, the CLI follows a strict sequence: loading the manifest from a file, deserializing the JSON into the `Manifest` struct, and then applying validation rules.
-Sources: [crates/magere-cli/src/main.rs:98-105](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/main.rs#L98-L105)
+Sources: [crates/magere-cli/src/main.rs:98-105](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs#L98-L105)
 
 ## Manifest Data Model
 
@@ -53,7 +53,7 @@ The manifest is the central data structure in the system, defined in Rust and mi
 | `Artifact` | File metadata | format, path, checksum, size_bytes |
 | `Quantization` | Quantization parameters | method, bits, group_size, calibration_dataset |
 
-Sources: [crates/magere-cli/src/manifest.rs:5-156](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs#L5-L156), [schemas/model_manifest.schema.json:11-200](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json#L11-L200)
+Sources: [crates/magere-cli/src/manifest.rs:5-156](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L5-L156), [schemas/model_manifest.schema.json:11-200](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json#L11-L200)
 
 ### Relationship Diagram
 The following class diagram illustrates the relationships between the various manifest components as defined in the Rust implementation.
@@ -90,7 +90,7 @@ classDiagram
     Artifact *-- Checksum
     Artifact *-- ShardInfo
 ```
-Sources: [crates/magere-cli/src/manifest.rs:5-100](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs#L5-L100)
+Sources: [crates/magere-cli/src/manifest.rs:5-100](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L5-L100)
 
 ## Validation Logic
 
@@ -103,14 +103,14 @@ The `Manifest::validate()` method enforces several constraints:
 3.  **Architecture Consistency**: If the architecture is set to `moe` (Mixture of Experts), a `moe_layout` must be provided.
 4.  **Format Whitelisting**: `source_artifact.format` must be one of: `safetensors`, `gguf`, `hf_repo`, or `local_dir`.
 
-Sources: [crates/magere-cli/src/manifest.rs:160-200](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs#L160-L200)
+Sources: [crates/magere-cli/src/manifest.rs:160-200](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L160-L200)
 
 ### External Validation Scripts
 The project includes Python scripts to perform supplementary checks on artifacts and required fields:
 *   **`check_artifact_shape.py`**: Verifies that checksums are valid hex strings (64 chars for SHA256, 32 for MD5) and that `size_bytes` is non-negative.
 *   **`check_required_fields.py`**: Ensures all mandatory fields defined in the schema are present and correctly typed.
 
-Sources: [scripts/check_artifact_shape.py:18-80](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/check_artifact_shape.py#L18-L80), [scripts/check_required_fields.py:24-60](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/check_required_fields.py#L24-L60)
+Sources: [scripts/check_artifact_shape.py:18-80](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/scripts/check_artifact_shape.py#L18-L80), [scripts/check_required_fields.py:24-60](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/scripts/check_required_fields.py#L24-L60)
 
 ## Checksum Verification
 
@@ -138,7 +138,7 @@ sequenceDiagram
         CLI-->>User: ✗ Checksum mismatch
     end
 ```
-Sources: [crates/magere-cli/src/main.rs:149-160](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/main.rs#L149-L160), [schemas/model_manifest.schema.json:138-150](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json#L138-L150)
+Sources: [crates/magere-cli/src/main.rs:149-160](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs#L149-L160), [schemas/model_manifest.schema.json:138-150](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json#L138-L150)
 
 ## Registry Management
 
@@ -147,10 +147,10 @@ The `ArtifactRegistry` acts as a collection of registered manifests, allowing th
 *   **Registration Flow**: The `register` command first validates the input manifest, then loads the existing registry (or creates a new one), registers the new model, and serializes the updated registry back to disk.
 *   **Serialization**: Manifests use `serde` with `skip_serializing_if = "Option::is_none"` to maintain clean and concise JSON output by omitting empty optional fields.
 
-Sources: [crates/magere-cli/src/main.rs:114-142](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/main.rs#L114-L142), [crates/magere-cli/src/manifest.rs:9-15](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs#L9-L15)
+Sources: [crates/magere-cli/src/main.rs:114-142](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs#L114-L142), [crates/magere-cli/src/manifest.rs:9-15](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L9-L15)
 
 Manifest management and checksumming provide the necessary rigor for SAAQ experiments. By enforcing schema compliance and file integrity, `magere-brug` ensures that quantization recipes are applied to verified model artifacts, enabling reproducible experiments across the neuromorphic inference pipeline.
-Sources: [AGENTS.md:3-8](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md#L3-L8), [README.md:3-10](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/README.md#L3-L10)
+Sources: [AGENTS.md:3-8](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L3-L8), [README.md:3-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/README.md#L3-L10)
 
 ### Model Manifest JSON Schema
 
@@ -159,13 +159,13 @@ Sources: [AGENTS.md:3-8](https://github.com/rmems/magere-brug/blob/fe27f0e7190a7
 
 The following files were used as context for generating this wiki page:
 
-- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json)
-- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs)
-- [scripts/check_required_fields.py](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/check_required_fields.py)
-- [manifests/examples/deepseek-coder-v2-lite.json](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/manifests/examples/deepseek-coder-v2-lite.json)
-- [crates/magere-corinth-core/src/types.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs)
-- [scripts/inspect_safetensors.py](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/inspect_safetensors.py)
-- [README.md](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/README.md)
+- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json)
+- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs)
+- [scripts/check_required_fields.py](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/scripts/check_required_fields.py)
+- [manifests/examples/deepseek-coder-v2-lite.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/manifests/examples/deepseek-coder-v2-lite.json)
+- [crates/magere-corinth-core/src/types.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs)
+- [scripts/inspect_safetensors.py](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/scripts/inspect_safetensors.py)
+- [README.md](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/README.md)
 
 </details>
 
@@ -174,4 +174,4 @@ The following files were used as context for generating this wiki page:
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `fe27f0e` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `9c899f9` (main @ 0.1.0)*

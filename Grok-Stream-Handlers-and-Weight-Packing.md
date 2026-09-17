@@ -6,7 +6,7 @@ The **Grok-1 quantization engine** is a specialized reimplementation of the `gro
 
 The system operates as an out-of-core pipeline, ensuring that massive model weights—which can reach upwards of 600GB for Grok-1—can be processed without exceeding system memory limits. This is achieved through a multi-pass architecture that transitions from high-level manifests to detailed weight packing and final data streaming.
 
-Sources: [crates/magere-grok-process/src/lib.rs:4-9](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/lib.rs#L4-L9), [AGENTS.md:7-13](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md#L7-L13), [manifests/examples/grok-1-future-plan.json:28-34](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/manifests/examples/grok-1-future-plan.json#L28-L34)
+Sources: [crates/magere-grok-process/src/lib.rs:4-9](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/lib.rs#L4-L9), [AGENTS.md:7-13](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L7-L13), [manifests/examples/grok-1-future-plan.json:28-34](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/manifests/examples/grok-1-future-plan.json#L28-L34)
 
 ## Architecture and Data Flow
 
@@ -34,7 +34,7 @@ flowchart TD
     
     Selection --- Precision_Assignment
 ```
-Sources: [crates/magere-grok-process/src/lib.rs:4-9](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/lib.rs#L4-L9), [crates/magere-grok-process/src/manifest.rs:7-15](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/manifest.rs#L7-L15), [manifests/examples/grok-1-future-plan.json:28-40](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/manifests/examples/grok-1-future-plan.json#L28-L40)
+Sources: [crates/magere-grok-process/src/lib.rs:4-9](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/lib.rs#L4-L9), [crates/magere-grok-process/src/manifest.rs:7-15](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs#L7-L15), [manifests/examples/grok-1-future-plan.json:28-40](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/manifests/examples/grok-1-future-plan.json#L28-L40)
 
 ## Manifest Handling and Precision Selection
 
@@ -52,7 +52,7 @@ The engine utilizes the `DissectManifest` (based on `xai-dissect` schema v1) to 
 | `router_precision` | Usually "preserve" or "fp16" | Critical for `weight_pack` passthrough logic |
 | `ternary_candidates` | Layers targeted for SNN | Triggers the ternary encoder in the stream handler |
 
-Sources: [crates/magere-grok-process/src/manifest.rs:17-64](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/manifest.rs#L17-L64), [manifests/examples/grok-1-future-plan.json:16-22](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/manifests/examples/grok-1-future-plan.json#L16-L22)
+Sources: [crates/magere-grok-process/src/manifest.rs:17-64](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs#L17-L64), [manifests/examples/grok-1-future-plan.json:16-22](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/manifests/examples/grok-1-future-plan.json#L16-L22)
 
 ## Weight Packing and GOZ1 Format
 
@@ -74,7 +74,7 @@ sequenceDiagram
     P->>P: Bit-pack into 2-bit representation
     P->>O: Write to streaming buffer
 ```
-Sources: [crates/magere-grok-process/src/lib.rs:7-12](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/lib.rs#L7-L12), [manifests/examples/grok-1-future-plan.json:52-59](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/manifests/examples/grok-1-future-plan.json#L52-L59), [AGENTS.md:15-20](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md#L15-L20)
+Sources: [crates/magere-grok-process/src/lib.rs:7-12](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/lib.rs#L7-L12), [manifests/examples/grok-1-future-plan.json:52-59](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/manifests/examples/grok-1-future-plan.json#L52-L59), [AGENTS.md:15-20](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L15-L20)
 
 ## Configuration and Defaults
 
@@ -89,7 +89,7 @@ pub struct ManifestDefaults {
     pub expert_precision: String,  // e.g., "ternary_snn"
 }
 ```
-Sources: [crates/magere-grok-process/src/manifest.rs:43-47](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/manifest.rs#L43-L47), [crates/magere-grok-process/src/manifest.rs:136-140](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/manifest.rs#L136-L140)
+Sources: [crates/magere-grok-process/src/manifest.rs:43-47](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs#L43-L47), [crates/magere-grok-process/src/manifest.rs:136-140](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs#L136-L140)
 
 ## Conclusion
 
@@ -102,12 +102,12 @@ The Grok Stream Handlers and Weight Packing system provides the infrastructure n
 
 The following files were used as context for generating this wiki page:
 
-- [crates/magere-grok-process/src/lib.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/lib.rs)
-- [crates/magere-grok-process/src/manifest.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-grok-process/src/manifest.rs)
-- [manifests/examples/grok-1-future-plan.json](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/manifests/examples/grok-1-future-plan.json)
-- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs)
-- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json)
-- [AGENTS.md](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md)
+- [crates/magere-grok-process/src/lib.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/lib.rs)
+- [crates/magere-grok-process/src/manifest.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs)
+- [manifests/examples/grok-1-future-plan.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/manifests/examples/grok-1-future-plan.json)
+- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs)
+- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json)
+- [AGENTS.md](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md)
 </details>
 
 
@@ -115,4 +115,4 @@ The following files were used as context for generating this wiki page:
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `fe27f0e` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `9c899f9` (main @ 0.1.0)*

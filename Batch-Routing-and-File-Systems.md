@@ -5,7 +5,7 @@
 The Batch Routing and File System components in `magere-brug` provide a structured framework for managing model artifacts and their associated metadata across different storage backends and execution environments. This system acts as an artifact registry for Spiking Adaptive Activity Quantization (SAAQ) experiments, allowing developers to define, track, and validate model quantization workflows.
 
 The system is designed to handle various file formats, including GGUF and Safetensors, and supports both local filesystem paths and cloud-based provider stubs. By utilizing a rigorous manifest schema, the system ensures consistency between source artifacts and generated quantized versions, facilitating repeatable experiments in the SAAQ lab.
-Sources: [AGENTS.md:7-11](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md#L7-L11), [README.md:10-15](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/README.md#L10-L15), [schemas/model_manifest.schema.json:1-6](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json#L1-L6)
+Sources: [AGENTS.md:7-11](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L7-L11), [README.md:10-15](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/README.md#L10-L15), [schemas/model_manifest.schema.json:1-6](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json#L1-L6)
 
 ## Architecture and Data Flow
 
@@ -32,7 +32,7 @@ flowchart TD
     E --- Storage_Layer
 ```
 The manifest tracks the transition from a `source_artifact` to a `generated_artifact` while maintaining metadata regarding the quantization method and backend status.
-Sources: [schemas/model_manifest.schema.json:133-176](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json#L133-L176), [crates/magere-cli/src/manifest.rs:13-25](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs#L13-L25), [crates/magere-cli/src/main.rs:88-112](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/main.rs#L88-L112)
+Sources: [schemas/model_manifest.schema.json:133-176](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json#L133-L176), [crates/magere-cli/src/manifest.rs:13-25](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L13-L25), [crates/magere-cli/src/main.rs:88-112](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs#L88-L112)
 
 ## Batch Configuration and Routing
 
@@ -48,7 +48,7 @@ Models can be routed based on their storage format and intended use:
 | **Status Types** | `active`, `planned` | `planned`, `stub` |
 | **Identification** | Slug and Manifest Reference | Slug and Model Name |
 
-Sources: [configs/models/batch-a-gguf-routing.json:6-23](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/configs/models/batch-a-gguf-routing.json#L6-L23), [configs/models/cloud/openai-compat.json:2-20](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/configs/models/cloud/openai-compat.json#L2-L20)
+Sources: [configs/models/batch-a-gguf-routing.json:6-23](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/configs/models/batch-a-gguf-routing.json#L6-L23), [configs/models/cloud/openai-compat.json:2-20](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/configs/models/cloud/openai-compat.json#L2-L20)
 
 ## Artifact Registry and File Formats
 
@@ -61,7 +61,7 @@ The `magere-cli` and the manifest schema enforce strict validation for the follo
 *   **hf_repo**: Reference to a HuggingFace repository.
 *   **local_dir**: A directory containing unstructured model files.
 
-Sources: [schemas/model_manifest.schema.json:107-112](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json#L107-L112), [crates/magere-cli/src/manifest.rs:168-173](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs#L168-L173)
+Sources: [schemas/model_manifest.schema.json:107-112](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json#L107-L112), [crates/magere-cli/src/manifest.rs:199-203](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L199-L203)
 
 ### Multi-file Artifacts (Sharding)
 For large models stored in Safetensors format, the system tracks individual shards to ensure data integrity during quantization.
@@ -75,7 +75,7 @@ pub struct ShardInfo {
     pub shard_paths: Option<Vec<String>>,
 }
 ```
-Sources: [crates/magere-cli/src/manifest.rs:103-108](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs#L103-L108), [manifests/examples/redpajama-incite-7b-chat.json:30-38](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/manifests/examples/redpajama-incite-7b-chat.json#L30-L38)
+Sources: [crates/magere-cli/src/manifest.rs:103-108](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L103-L108), [manifests/examples/redpajama-incite-7b-chat.json:30-38](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/manifests/examples/redpajama-incite-7b-chat.json#L30-L38)
 
 ## Validation and Integrity
 
@@ -99,7 +99,7 @@ sequenceDiagram
         CLI-->>User: Checksum Mismatch Error
     end
 ```
-Sources: [crates/magere-cli/src/main.rs:163-172](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/main.rs#L163-L172), [crates/magere-cli/src/manifest.rs:96-101](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs#L96-L101)
+Sources: [crates/magere-cli/src/main.rs:163-172](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs#L163-L172), [crates/magere-cli/src/manifest.rs:96-101](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L96-L101)
 
 ## Conclusion
 The Batch Routing and File System in `magere-brug` provides the necessary abstractions to manage a diverse set of model artifacts. By combining high-level batch routing for experiment management with granular manifest-based tracking for individual files, the project ensures that SAAQ experiments are conducted on a reliable and verifiable data foundation. This structure supports local development through GGUF/Safetensors and future-proofs the system with cloud provider stubs.
@@ -114,12 +114,12 @@ The Batch Routing and File System in `magere-brug` provides the necessary abstra
 
 The following files were used as context for generating this wiki page:
 
-- [scripts/check\_artifact\_shape.py](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/check_artifact_shape.py)
-- [scripts/check\_required\_fields.py](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/check_required_fields.py)
-- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json)
-- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs)
-- [scripts/validate_configs.py](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/validate_configs.py)
-- [scripts/tests/test_manifest.py](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/tests/test_manifest.py)
+- [scripts/check\_artifact\_shape.py](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/scripts/check_artifact_shape.py)
+- [scripts/check\_required\_fields.py](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/scripts/check_required_fields.py)
+- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json)
+- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs)
+- [scripts/validate_configs.py](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/scripts/validate_configs.py)
+- [scripts/tests/test_manifest.py](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/scripts/tests/test_manifest.py)
 </details>
 
 
@@ -127,4 +127,4 @@ The following files were used as context for generating this wiki page:
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `fe27f0e` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `9c899f9` (main @ 0.1.0)*

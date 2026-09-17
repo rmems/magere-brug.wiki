@@ -6,7 +6,7 @@ The **SAAQ Projector Module** is a critical component of the Spiking Adaptive Ac
 
 Within the `magere-brug` laboratory, the projector facilitates neuromorphic-ANN fusion by translating telemetry-driven spike data into actionable context for large language model (LLM) backends. It is designed as a "pure" module, maintaining no direct dependency on specific routers to ensure reusability across different architectures.
 
-Sources: [crates/magere-corinth-core/src/projector.rs:4-25](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/projector.rs#L4-L25), [AGENTS.md:21-25](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md#L21-L25)
+Sources: [crates/magere-corinth-core/src/projector.rs:4-25](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L4-L25), [AGENTS.md:21-25](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L21-L25)
 
 ## Architecture and Data Flow
 
@@ -19,7 +19,7 @@ The module constructs a feature vector from four distinct sources of SNN activit
 3.  **Membrane Potentials**: Post-step potentials from the SNN, typically clamped between 0 and 1.
 4.  **Adaptive Bank Potentials**: Voltages from specific adaptive neurons (e.g., Izhikevich neurons).
 
-Sources: [crates/magere-corinth-core/src/projector.rs:56-65](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/projector.rs#L56-L65), [crates/magere-corinth-core/src/projector.rs:136-180](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/projector.rs#L136-L180)
+Sources: [crates/magere-corinth-core/src/projector.rs:56-65](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L56-L65), [crates/magere-corinth-core/src/projector.rs:136-180](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L136-L180)
 
 ### Projection Process Flow
 The following diagram illustrates the transformation from raw spike activity to the final dense embedding used by the router.
@@ -54,7 +54,7 @@ flowchart TD
     M --> Out[Dense Embedding / Ternary Spikes]
 ```
 The diagram shows how the `Projector` aggregates diverse spiking data into a unified feature vector before applying weights and biases.
-Sources: [crates/magere-corinth-core/src/projector.rs:131-210](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/projector.rs#L131-L210)
+Sources: [crates/magere-corinth-core/src/projector.rs:131-210](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L131-L210)
 
 ## Projection Modes
 
@@ -67,7 +67,7 @@ The Projector supports multiple strategies for aggregating spike activity, allow
 | `MembraneSnapshot` | Uses post-step membrane potentials as the primary signal. | Smooth gradient flow. |
 | `SpikingTernary` | Uses GIF membrane integration to fire ternary spikes (-1, 0, 1). | Event-driven, sparse context prefixes. |
 
-Sources: [crates/magere-corinth-core/src/projector.rs:10-18](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/projector.rs#L10-L18), [crates/magere-corinth-core/src/projector.rs:182-205](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/projector.rs#L182-L205), [crates/magere-corinth-core/src/types.rs:138-144](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs#L138-L144)
+Sources: [crates/magere-corinth-core/src/projector.rs:10-18](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L10-L18), [crates/magere-corinth-core/src/projector.rs:182-205](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L182-L205), [crates/magere-corinth-core/src/types.rs:138-144](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L138-L144)
 
 ## Component Specifications
 
@@ -81,7 +81,7 @@ The module uses several fixed constants to define its operation within the `mage
 | `TEMPORAL_BINS` | 4 | Number of bins used for temporal histograms. |
 | `IZ_NEURONS` | 5 | Number of Izhikevich neurons in the adaptive bank. |
 
-Sources: [crates/magere-corinth-core/src/types.rs:10](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs#L10), [crates/magere-corinth-core/src/projector.rs:37-43](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/projector.rs#L37-L43)
+Sources: [crates/magere-corinth-core/src/types.rs:3](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L3), [crates/magere-corinth-core/src/projector.rs:37-43](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L37-L43)
 
 ### Integration with SAAQ Experiments
 Projector configuration and its resulting metrics are tracked via the `Manifest` system. This allows for reproducibility across different quantization recipes.
@@ -94,7 +94,7 @@ pub struct SAAQExperiment {
     pub routing_entropy_metrics: Option<EntropyScore>,
 }
 ```
-Sources: [crates/magere-cli/src/manifest.rs:108-113](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs#L108-L113)
+Sources: [crates/magere-cli/src/manifest.rs:138-143](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L138-L143)
 
 ## SpikingTernary Logic
 
@@ -105,7 +105,7 @@ The `SpikingTernary` mode implements a Generalized Integrate-and-Fire (GIF) memb
 3.  **Thresholding**: If the membrane exceeds a threshold (default 0.8), a +1 spike is emitted. If it falls below the negative threshold, a -1 spike is emitted.
 4.  **Soft Reset**: Upon firing, the threshold value is subtracted from (or added to) the membrane potential.
 
-Sources: [crates/magere-corinth-core/src/projector.rs:224-255](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/projector.rs#L224-L255), [crates/magere-corinth-core/src/projector.rs:94-95](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/projector.rs#L94-L95)
+Sources: [crates/magere-corinth-core/src/projector.rs:224-255](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L224-L255), [crates/magere-corinth-core/src/projector.rs:94-95](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L94-L95)
 
 ## Weight Management
 
@@ -115,12 +115,12 @@ Because the Projector is "frozen" from the Rust side during inference/validation
 -   **`load_bias(&mut self, bias: &[f32])`**: Replaces the bias vector if length matches `EMBEDDING_DIM`.
 -   **`reset_membrane(&mut self)`**: Resets GIF states to zero, crucial when starting new episodes in `SpikingTernary` mode.
 
-Sources: [crates/magere-corinth-core/src/projector.rs:265-300](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/projector.rs#L265-L300)
+Sources: [crates/magere-corinth-core/src/projector.rs:265-300](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L265-L300)
 
 ## Summary
 The SAAQ Projector Module is the primary interface for converting SNN telemetry into LLM routing context. By supporting both dense and event-driven (ternary) projection modes, it enables flexible validation of quantization experiments. Its reliance on learned linear transformations and SNN temporal features makes it essential for achieving high expert-utilization and routing entropy in spiking MoE architectures.
 
-Sources: [crates/magere-corinth-core/src/projector.rs:4-10](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/projector.rs#L4-L10), [crates/magere-corinth-core/src/latent.rs:77-80](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/latent.rs#L77-L80)
+Sources: [crates/magere-corinth-core/src/projector.rs:4-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L4-L10), [crates/magere-corinth-core/src/latent.rs:77-80](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/latent.rs#L77-L80)
 
 ### Corinth Core Types and Error Handling
 
@@ -129,11 +129,11 @@ Sources: [crates/magere-corinth-core/src/projector.rs:4-10](https://github.com/r
 
 The following files were used as context for generating this wiki page:
 
-- [crates/magere-corinth-core/src/types.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs)
-- [crates/magere-corinth-core/src/error.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/error.rs)
-- [crates/magere-corinth-core/src/lib.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/lib.rs)
-- [crates/magere-corinth-core/src/projector.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/projector.rs)
-- [crates/magere-corinth-core/src/latent.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/latent.rs)
+- [crates/magere-corinth-core/src/types.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs)
+- [crates/magere-corinth-core/src/error.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/error.rs)
+- [crates/magere-corinth-core/src/lib.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/lib.rs)
+- [crates/magere-corinth-core/src/projector.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs)
+- [crates/magere-corinth-core/src/latent.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/latent.rs)
 </details>
 
 
@@ -141,4 +141,4 @@ The following files were used as context for generating this wiki page:
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `fe27f0e` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `9c899f9` (main @ 0.1.0)*

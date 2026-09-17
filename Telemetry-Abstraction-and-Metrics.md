@@ -6,7 +6,7 @@ The Telemetry Abstraction and Metrics system in `magere-brug` provides a structu
 
 The system encompasses low-level hardware telemetry snapshots, event-driven delta encoding, and high-level latent state calibration. These components work together to provide the necessary feedback loops for SAAQ experiments, allowing the system to adapt quantization parameters dynamically based on metrics like firing rates, routing entropy, and thermal stress.
 
-Sources: [crates/magere-corinth-core/src/lib.rs:5-25](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/lib.rs#L5-L25), [AGENTS.md:6-15](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md#L6-L15)
+Sources: [crates/magere-corinth-core/src/lib.rs:5-25](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/lib.rs#L5-L25), [AGENTS.md:6-15](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L6-L15)
 
 ## Telemetry Data Structures
 
@@ -21,7 +21,7 @@ At the base of the telemetry stack is the `TelemetrySnapshot`, which captures ha
 | `cpu_package_power_w` | `f32` | CPU package power in Watts. |
 | `timestamp_ms` | `u64` | Millisecond-precision timestamp. |
 
-Sources: [crates/magere-corinth-core/src/types.rs:60-68](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs#L60-L68)
+Sources: [crates/magere-corinth-core/src/types.rs:60-68](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L60-L68)
 
 ### Thermal Stress Calculation
 The system includes a helper method to calculate `thermal_stress`, which normalizes GPU temperature against a baseline of 60.0°C over a 30.0°C range, clamped between `[0.0, 1.0]`.
@@ -31,7 +31,7 @@ pub fn thermal_stress(&self) -> f32 {
     ((self.gpu_temp_c - 60.0) / 30.0).clamp(0.0, 1.0)
 }
 ```
-Sources: [crates/magere-corinth-core/src/types.rs:70-73](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs#L70-L73)
+Sources: [crates/magere-corinth-core/src/types.rs:70-73](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L70-L73)
 
 ## Telemetry Encoding Logic
 
@@ -52,7 +52,7 @@ flowchart TD
     EmitNeg --> End
     EmitZero --> End
 ```
-Sources: [crates/magere-corinth-core/src/telemetry.rs:5-40](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/telemetry.rs#L5-L40)
+Sources: [crates/magere-corinth-core/src/telemetry.rs:5-40](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/telemetry.rs#L5-L40)
 
 ## Latent State Calibration
 
@@ -65,7 +65,7 @@ The calibrator tracks several key performance indicators (KPIs) to determine the
 *   **Membrane Potential Delta (`membrane_dv_dt`):** The rate of change of the mean membrane potential.
 *   **Routing Entropy:** A normalized entropy score derived from expert weights in Mixture-of-Experts (MoE) models.
 
-Sources: [crates/magere-corinth-core/src/latent.rs:72-95](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/latent.rs#L72-L95)
+Sources: [crates/magere-corinth-core/src/latent.rs:72-95](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/latent.rs#L72-L95)
 
 ### SAAQ Update Rules
 The system supports multiple update rules for calculating `saaq_delta_q_target`:
@@ -78,7 +78,7 @@ The system supports multiple update rules for calculating `saaq_delta_q_target`:
 | `LegacyV1_0` | `0.52*prev + 0.28*act_press + 0.12*mem_press + 0.20*entropy - 0.18` |
 | `SaaqV1_5SqrtRate` | `0.0573 * sqrt(rate) + 0.496 * prev` |
 
-Sources: [crates/magere-corinth-core/src/latent.rs:97-113](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/latent.rs#L97-L113)
+Sources: [crates/magere-corinth-core/src/latent.rs:97-113](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/latent.rs#L97-L113)
 
 ## Dual-Rule Calibration Flow
 
@@ -101,7 +101,7 @@ sequenceDiagram
     DualCalc-->>Pipeline: Merged SnnLatentSnapshot
     deactivate DualCalc
 ```
-Sources: [crates/magere-corinth-core/src/latent.rs:163-228](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/latent.rs#L163-L228)
+Sources: [crates/magere-corinth-core/src/latent.rs:163-228](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/latent.rs#L163-L228)
 
 ## Manifest Integration
 
@@ -114,7 +114,7 @@ Telemetry and experiment metrics are persisted via the Model Quantization Manife
 | `telemetry_source` | `string` | The source of collection (e.g., `csv_telemetry`). |
 | `routing_entropy_metrics` | `object` | Detailed metrics including `expert_utilization`, `entropy_score`, and `load_balance_score`. |
 
-Sources: [schemas/model_manifest.schema.json:289-315](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json#L289-L315), [crates/magere-cli/src/manifest.rs:135-150](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs#L135-L150)
+Sources: [schemas/model_manifest.schema.json:289-315](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json#L289-L315), [crates/magere-cli/src/manifest.rs:135-150](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L135-L150)
 
 ## Projector Metrics and EMA
 
@@ -126,7 +126,7 @@ for (ema, rate) in self.rate_ema.iter_mut().zip(rates.iter()) {
     *ema = self.ema_alpha * *rate + (1.0 - self.ema_alpha) * *ema;
 }
 ```
-Sources: [crates/magere-corinth-core/src/projector.rs:149-152](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/projector.rs#L149-L152)
+Sources: [crates/magere-corinth-core/src/projector.rs:149-152](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L149-L152)
 
 ## Summary
 
@@ -139,12 +139,12 @@ The Telemetry Abstraction and Metrics system provides a robust pipeline for brid
 
 The following files were used as context for generating this wiki page:
 
-- [crates/magere-corinth-core/src/funnel.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/funnel.rs)
-- [crates/magere-corinth-core/src/latent.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/latent.rs)
-- [crates/magere-corinth-core/src/projector.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/projector.rs)
-- [crates/magere-corinth-core/src/lib.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/lib.rs)
-- [crates/magere-corinth-core/src/types.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs)
-- [crates/magere-corinth-core/src/telemetry.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/telemetry.rs)
+- [crates/magere-corinth-core/src/funnel.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/funnel.rs)
+- [crates/magere-corinth-core/src/latent.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/latent.rs)
+- [crates/magere-corinth-core/src/projector.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs)
+- [crates/magere-corinth-core/src/lib.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/lib.rs)
+- [crates/magere-corinth-core/src/types.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs)
+- [crates/magere-corinth-core/src/telemetry.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/telemetry.rs)
 </details>
 
 
@@ -152,4 +152,4 @@ The following files were used as context for generating this wiki page:
 
 *Last updated: 2026-08-02*
 *Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `fe27f0e` (main @ 0.1.0)*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `9c899f9` (main @ 0.1.0)*
