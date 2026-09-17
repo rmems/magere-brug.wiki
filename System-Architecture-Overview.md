@@ -42,7 +42,7 @@ flowchart TD
     G --> H[Update Manifest Status]
 ```
 The diagram shows the workflow from a raw source artifact to a registered and eventually quantized model tracked in the registry.
-Sources: [crates/magere-cli/src/main.rs:24-78](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/main.rs#L24-L78), [scripts/quant_awq.py:101-140](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/quant_awq.py#L101-L140)
+Sources: [crates/magere-cli/src/main.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs), [crates/magere-cli/src/saaq.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/saaq.rs)
 
 ## SAAQ Validation Pipeline (`magere-corinth-core`)
 
@@ -91,26 +91,23 @@ Sources: [crates/magere-corinth-core/src/projector.rs:9-15](https://github.com/r
 
 ## Quantization Orchestration
 
-Quantization is managed through orchestration scripts (e.g., `quant_awq.py`) that coordinate runs and update manifest statuses.
+Sources: [crates/magere-cli/src/main.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs), [crates/magere-cli/src/saaq.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/saaq.rs)
 
-### AWQ Orchestration
-The `AWQOrchestrator` plans runs by defining calibration datasets and samples. It generates manifest "stubs" that represent planned artifacts, which are updated upon successful quantization.
+### SAAQ Runner Orchestration
+The recipe-driven SAAQ runner (`magere run-saaq <RECIPE>`) plans runs from a `type: "saaq"` recipe and writes a `run_manifest.json` reproducibility record plus `latent_telemetry.csv` into the recipe's output directory. (The old `AWQOrchestrator` was removed with the AWQ path.)
 
 ```mermaid
 sequenceDiagram
-    participant S as Script (quant_awq.py)
-    participant O as AWQOrchestrator
-    participant M as Manifest File
-    S->>O: plan_quantization_run(dataset, samples)
-    O-->>S: return Plan Config
-    S->>O: create_awq_manifest_stub(slug, bits)
-    O-->>M: Write 'planned' status to generated_artifact
-    Note over M: Quantization Execution
-    S->>O: update_status('success')
-    O-->>M: Update path and checksum
+    participant R as Recipe (saaq)
+    participant C as magere run-saaq
+    participant P as magere-corinth-core pipeline
+    R->>C: load + validate recipe
+    C->>P: TelemetryFunnel / Projector / Calibrator
+    P-->>C: SnnLatentSnapshot per tick
+    C-->>R: latent_telemetry.csv + run_manifest.json
 ```
-This sequence illustrates how the orchestrator manages the state of a quantization experiment within the manifest system.
-Sources: [scripts/quant_awq.py:18-97](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/quant_awq.py#L18-L97)
+This sequence illustrates how the runner orchestrates a deterministic SAAQ validation pass. See [SAAQ Runner](SAAQ-Runner).
+Sources: [crates/magere-cli/src/main.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs), [crates/magere-cli/src/saaq.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/saaq.rs)
 
 ## Data Structures and Constants
 

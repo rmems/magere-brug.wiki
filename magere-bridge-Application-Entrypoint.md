@@ -17,8 +17,9 @@ The application exposes several critical subcommands for manifest management:
 - **Register**: Persists a validated manifest into a local or specified `registry.json` file.
 - **Inspect**: Provides a human-readable summary of model metadata, architecture (dense vs. MoE), and quantization status.
 - **Verify**: Performs cryptographic checksum validation (SHA256) on physical artifacts to ensure data integrity.
+- **RunSaaq** (`magere run-saaq <RECIPE> [--output-dir <DIR>]`): Runs the recipe-driven SAAQ validation pipeline in `magere-corinth-core` and emits `latent_telemetry.csv` + `run_manifest.json`. See [SAAQ Runner](SAAQ-Runner).
 
-Sources: [crates/magere-cli/src/main.rs:20-56](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/main.rs#L20-L56), [crates/magere-cli/src/main.rs:125-172](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/main.rs#L125-L172)
+Sources: [crates/magere-cli/src/main.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs), [crates/magere-cli/src/saaq.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/saaq.rs)
 
 ### Data Flow for Model Registration
 The following diagram illustrates the lifecycle of a manifest from local file to registry entry:

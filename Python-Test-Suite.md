@@ -4,7 +4,7 @@
 
 The Python Test Suite within the `magere-brug` project provides a comprehensive validation and inspection framework for model quantization manifests, artifact shapes, and configuration lineups. Its primary purpose is to ensure that the metadata describing Spiking Adaptive Activity Quantization (SAAQ) experiments remains consistent, technically accurate, and compatible with the project's [Model Quantization Manifest](#manifest-system) schema.
 
-The suite is primarily composed of `pytest`-based unit tests and specialized validation scripts designed for CI/CD integration. It covers critical areas such as manifest JSON validation, checksum verification, GGUF and Safetensors inspection, and AWQ quantization orchestration planning.
+The suite is primarily composed of `pytest`-based unit tests and specialized validation scripts designed for CI/CD integration. It covers critical areas such as manifest JSON validation, checksum verification, GGUF and Safetensors inspection, and GOZ1 pack validation. (The AWQ-orchestrator tests were removed with the AWQ path.)
 
 Sources: [scripts/pyproject.toml](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/pyproject.toml), [scripts/tests/test_manifest.py:1-20](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/tests/test_manifest.py#L1-L20), [README.md](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/README.md)
 
@@ -68,22 +68,22 @@ The suite tests logic that extracts technical metadata directly from model heade
 
 Sources: [scripts/inspect_safetensors.py:14-60](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/inspect_safetensors.py#L14-L60), [scripts/tests/test_manifest.py:175-195](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/tests/test_manifest.py#L175-L195)
 
-### AWQ Quantization Planning
-Tests for the `AWQOrchestrator` ensure that quantization experiment planning generates valid manifest snippets. These snippets include planned statuses for artifacts that do not yet exist on disk.
+### GOZ1 Pack Validation (replaces the old AWQ section)
+GOZ1 pack tests validate first-class GOZ1 generated artifacts (version 1, lineage, tensor_summary).
 
 ```mermaid
 sequenceDiagram
-    participant P as AWQOrchestrator
-    participant M as AWQManifestBuilder
+    participant P as CLI
+    participant M as Manifest
     participant R as Registry
     P->>M: generate_manifest_snippet(params)
     M-->>P: Planned Manifest Snippet
-    P->>R: create_awq_manifest_stub()
+    P->>R: validate GOZ1 manifest
     Note right of R: status: "planned"
 ```
 *Sequence showing the creation of a planned quantization entry in the registry.*
 
-Sources: [scripts/quant_awq.py:16-80](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/quant_awq.py#L16-L80), [scripts/tests/test_manifest.py:162-173](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/tests/test_manifest.py#L162-L173)
+Sources: [scripts/tests/test_manifest.py](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/scripts/tests/test_manifest.py)
 
 ## Summary
 The Python Test Suite serves as the primary gatekeeper for the `magere-brug` artifact registry. By combining `pytest` unit tests for logic validation with specialized Python scripts for structural schema enforcement, the suite ensures that model manifests are technically sound before being utilized in SAAQ experiments. Key components include robust JSON schema validation, checksum verification, and automated metadata extraction for Safetensors and GGUF artifacts.

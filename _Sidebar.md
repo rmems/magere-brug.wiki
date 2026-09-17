@@ -29,6 +29,8 @@
 - [Artifact Shape Validation Tools](Artifact-Shape-Validation-Tools)
 - [Safetensors Inspection Tool](Safetensors-Inspection-Tool)
 - [AWQ Quantization Script](AWQ-Quantization-Script)
+- [GOZ1 Manifests](GOZ1-Manifests)
+- [SAAQ Runner](SAAQ-Runner)
 - [GGUF Registration Tool](GGUF-Registration-Tool)
 - [Configuration Validation Pipeline](Configuration-Validation-Pipeline)
 - [Python Test Suite](Python-Test-Suite)
@@ -38,5 +40,5 @@
 ---
 *Cubic AI Wiki*
 *Grok Build: Grok 4.5 (high)*
-*tip `fe27f0e`*
+*tip `9c899f9`*
 *export `rmems-magere-brug-wiki-v1.md`*

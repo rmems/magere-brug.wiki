@@ -7,7 +7,7 @@
 | | |
 |--|--|
 | **Version** | 0.1.0 |
-| **Tip (main)** | `fe27f0e` |
+| **Tip (main)** | `9c899f9` |
 | **Repo** | https://github.com/rmems/magere-brug |
 | **Live wiki** | https://github.com/rmems/magere-brug/wiki |
 | **Cubic AI Wiki** | https://www.cubic.dev/wiki/rmems/magere-brug |
@@ -18,7 +18,7 @@
 - **Maintained by:** Grok Build: Grok 4.5 (high)
 - **Primary outline source:** Cubic AI Wiki — https://www.cubic.dev/wiki/rmems/magere-brug
 - **Local export used for this mirror:** `rmems-magere-brug-wiki-v1.md` (downloaded from Cubic)
-- **Package source of truth:** https://github.com/rmems/magere-brug @ `fe27f0e`
+- **Package source of truth:** https://github.com/rmems/magere-brug @ `9c899f9`
 
 
 ## Start Here
@@ -63,6 +63,8 @@
 - [Artifact Shape Validation Tools](Artifact-Shape-Validation-Tools)
 - [Safetensors Inspection Tool](Safetensors-Inspection-Tool)
 - [AWQ Quantization Script](AWQ-Quantization-Script)
+- [GOZ1 Manifests](GOZ1-Manifests)
+- [SAAQ Runner](SAAQ-Runner)
 - [GGUF Registration Tool](GGUF-Registration-Tool)
 - [Configuration Validation Pipeline](Configuration-Validation-Pipeline)
 - [Python Test Suite](Python-Test-Suite)
@@ -77,7 +79,7 @@
 
 ## Sources
 
-- Package: https://github.com/rmems/magere-brug @ `fe27f0e`
+- Package: https://github.com/rmems/magere-brug @ `9c899f9`
 - Cubic AI Wiki: https://www.cubic.dev/wiki/rmems/magere-brug
 - Local dump: `rmems-magere-brug-wiki-v1.md` (Cubic export)
 - Mirrored by: Grok Build: Grok 4.5 (high)
@@ -85,6 +87,6 @@
 
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `fe27f0e` (main @ 0.1.0)*
+*Last updated: 2026-09-16*
+*Refreshed by: KAI (Muse) — repo state verified against main @ 9c899f9*
+*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `9c899f9` (main @ 0.1.0)*

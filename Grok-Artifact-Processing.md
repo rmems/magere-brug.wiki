@@ -125,7 +125,7 @@ Processed Grok artifacts target specialized backends, primarily the `myelin_acce
 
 *   **Supported Kernels**: Ternary, Binary, SAAQ.
 *   **Status**: Often marked as `planned` or `testing` in experiment manifests.
-*   **Exclusions**: Standard backends like `gguf`, `awq`, or `gptq` are often marked as `not_applicable` for ternary SNN Grok artifacts due to the specific neuromorphic requirements.
+*   **Exclusions**: Standard backends like `gguf` are often marked as `not_applicable` for ternary SNN Grok artifacts due to the specific neuromorphic requirements. (AWQ/GPTQ were removed from the repo entirely.)
 
 Sources: [manifests/examples/grok-1-future-plan.json:44-65](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/manifests/examples/grok-1-future-plan.json#L44-L65), [schemas/model_manifest.schema.json:285-320](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json#L285-L320)
 

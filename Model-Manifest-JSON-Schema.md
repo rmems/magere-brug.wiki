@@ -88,13 +88,13 @@ The system requires the following fields for a valid manifest:
 Sources: [crates/magere-cli/src/manifest.rs:158-199](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs#L158-L199), [scripts/check_required_fields.py:35-103](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/check_required_fields.py#L35-L103)
 
 ### Quantization Planning Flow
-The following sequence demonstrates how a manifest is used during an AWQ quantization experiment.
+The following sequence demonstrates how a manifest is used during a GOZ1 pack registration flow. (The old AWQ-orchestrator sequence was retired with the AWQ path.)
 
 ```mermaid
 sequenceDiagram
     participant User
     participant Inspector as "Safetensors Inspector"
-    participant Orchestrator as "AWQ Orchestrator"
+    participant Orchestrator as "magere CLI"
     participant CLI as "magere-cli"
     
     User->>Inspector: Inspect source artifact
@@ -105,7 +105,7 @@ sequenceDiagram
     CLI->>CLI: Verify required fields
     CLI-->>User: Registered in registry.json
 ```
-Sources: [scripts/quant_awq.py:32-55](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/quant_awq.py#L32-L55), [crates/magere-cli/src/main.rs:88-115](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/main.rs#L88-L115)
+[crates/magere-cli/src/main.rs:88-115](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/main.rs#L88-L115)
 
 ## Experimental Metadata (SAAQ)
 

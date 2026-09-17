@@ -119,14 +119,18 @@ Sources: [scripts/tests/test_manifest.py:190-224](https://github.com/rmems/mager
 
 The Safetensors Inspection Tool provides a critical automated entry point for models into the SAAQ lab ecosystem. By extracting technical metadata directly from the Safetensors binary headers, it eliminates manual entry errors and provides the foundational data needed for subsequent quantization and validation stages in the `magere-brug` pipeline.
 
-### AWQ Quantization Script
+### Related pages
+
+- [SAAQ Runner](SAAQ-Runner)
+- [GOZ1 Manifests](GOZ1-Manifests)
+- [AWQ Quantization Script](AWQ-Quantization-Script) (removed)
 
 <details>
 <summary>Relevant source files</summary>
 
 The following files were used as context for generating this wiki page:
 
-- [scripts/quant_awq.py](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/quant_awq.py)
+
 - [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json)
 - [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs)
 - [scripts/tests/test_manifest.py](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/tests/test_manifest.py)

@@ -22,13 +22,13 @@ flowchart TD
     CLI --> Register[Model Registration]
     
     subgraph "Quantization Pipeline"
-        AWQ[AWQ Orchestrator]
-        SAAQ[SAAQ Experiment]
+        GOZ1[GOZ1 Pack (magere-grok-process)]
+        SAAQ[SAAQ Runner (magere run-saaq)]
         Corinth[magere-corinth-core]
     end
     
-    Register --> AWQ
-    AWQ --> SAAQ
+    Register --> GOZ1
+    GOZ1 --> SAAQ
     SAAQ --> Corinth
     Corinth --> Artifacts[Generated Artifacts]
     
@@ -91,7 +91,7 @@ Sources: [crates/magere-corinth-core/src/types.rs:188-196](https://github.com/rm
 The infrastructure tracks compatibility across multiple quantization and inference backends:
 *   **safetensors:** The primary source format for dense and MoE weights.
 *   **gguf:** Used for local routing targets and SAAQ experiments.
-*   **awq/gptq:** Quantization methods tracked for generated artifacts.
+*   **ternary/goz1:** Pack formats tracked for generated artifacts (AWQ/GPTQ removed).
 *   **myelin_accelerator:** The target for SAAQ, ternary, and binary kernel types.
 
 Sources: [schemas/model_manifest.schema.json:200-260](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json#L200-L260), [crates/magere-corinth-core/src/types.rs:72-82](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-corinth-core/src/types.rs#L72-L82)

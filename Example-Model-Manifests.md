@@ -51,7 +51,7 @@ Sources: [crates/magere-cli/src/manifest.rs:7-80](https://github.com/rmems/mager
 | **Metadata** | `schema_version`, `manifest_id` | Versioning and unique identifiers for tracking. |
 | **Model** | `slug`, `family`, `architecture` | Identifies the model type (e.g., `dense` vs `moe`). |
 | **Source Artifact** | `format`, `path`, `checksum` | Details of the input file (GGUF, Safetensors, etc.). |
-| **Quantization** | `method`, `bits`, `group_size` | Parameters used for AWQ, GGUF, or Ternary quantization. |
+| **Quantization** | `method`, `bits`, `group_size` | Parameters used for quantization (primary path: ternary -> GOZ1; AWQ/GPTQ removed). |
 | **SAAQ Experiment** | `saaq_version`, `telemetry_source` | SAAQ-specific experiment metadata and telemetry. |
 
 Sources: [schemas/model_manifest.schema.json:15-200](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json#L15-L200), [crates/magere-cli/src/manifest.rs:25-100](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs#L25-L100)
@@ -100,7 +100,7 @@ The RedPajama example illustrates a standard dense architecture using `safetenso
 
 *   **Format:** Safetensors
 *   **Shards:** 2 files (model-00001 and model-00002)
-*   **Method:** AWQ (4-bit, 128 group size)
+*   **Method:** Ternary -> GOZ1 pack (AWQ removed; see [GOZ1 Manifests](GOZ1-Manifests))
 
 Sources: [manifests/examples/redpajama-incite-7b-chat.json:15-40](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/manifests/examples/redpajama-incite-7b-chat.json#L15-L40)
 

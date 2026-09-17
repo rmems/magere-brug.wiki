@@ -98,7 +98,7 @@ The registry distinguishes between the **Source Artifact** (the original model) 
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
-| `format` | Enum | Format of the artifact (e.g., `awq`, `gguf`, `ternary`). |
+| `format` | Enum | Format of the artifact (`goz1`, `gguf`, `ternary`, `binary`; AWQ/GPTQ removed — see [GOZ1 Manifests](GOZ1-Manifests)). |
 | `status` | Enum | Current state: `planned`, `running`, `success`, `failed`, `skipped`. |
 | `checksum` | Object | SHA256 or MD5 hashes for verification. |
 | `shard_info` | Object | Metadata for sharded models (count, sizes, paths). |
@@ -120,7 +120,7 @@ graph TD
         B[Backend Status]
     end
     S --> |Expert Utilization| R[Routing Analysis]
-    Q --> |Method: AWQ/Ternary| P[Pipeline Execution]
+    Q --> |Method: Ternary/GOZ1| P[Pipeline Execution]
     B --> |Kernel: Binary/SAAQ| M[Myelin Accelerator]
 ```
 Sources: [schemas/model_manifest.schema.json:289-345](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json#L289-L345), [crates/magere-cli/src/manifest.rs:122-138](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs#L122-L138)

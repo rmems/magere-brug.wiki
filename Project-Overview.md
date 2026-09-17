@@ -19,7 +19,7 @@ The project is structured as a collection of Rust crates and Python helper scrip
 | **Manifest System** | Defines and validates the structure of model quantization metadata. | `schemas/model_manifest.schema.json`, `crates/magere-cli/src/manifest.rs` |
 | **CLI & Registry** | Provides tools for registering models, validating manifests, and verifying checksums. | `crates/magere-cli/src/main.rs`, `crates/magere-cli/src/registry.rs` |
 | **Corinth Core** | CPU-only SNN validation pipeline, including the Spike-to-expert Projector. | `crates/magere-corinth-core/src/projector.rs`, `crates/magere-corinth-core/src/types.rs` |
-| **Quantization Scripts** | Python helpers for specific quantization methods like AWQ. | `scripts/quant_awq.py`, `scripts/inspect_safetensors.py` |
+| **SAAQ Runner** | Recipe-driven SAAQ validation (`magere run-saaq`) + artifact inspection scripts. | `crates/magere-cli/src/saaq.rs`, `scripts/inspect_safetensors.py` |
 
 Sources: [README.md:10-16](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/README.md#L10-L16), [AGENTS.md:11-17](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/AGENTS.md#L11-L17), [crates/magere-cli/src/main.rs:16-52](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/main.rs#L16-L52)
 
@@ -39,7 +39,7 @@ flowchart TD
 ```
 *The diagram shows the lifecycle of model metadata from initial artifact inspection to experiment validation.*
 
-Sources: [README.md:20-22](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/README.md#L20-L22), [crates/magere-cli/src/main.rs:88-121](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/main.rs#L88-L121), [scripts/quant_awq.py:100-146](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/quant_awq.py#L100-L146)
+Sources: [README.md:20-22](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/README.md#L20-L22), [crates/magere-cli/src/main.rs:88-121](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/main.rs#L88-L121)
 
 ## Manifest & Registry System
 
@@ -105,16 +105,16 @@ Sources: [crates/magere-corinth-core/src/projector.rs:11-20](https://github.com/
 
 ## Quantization Orchestration
 
-Python scripts are used to orchestrate quantization runs and generate manifest snippets. Specifically, the `AWQOrchestrator` handles the planning and status tracking of AWQ (Activation-aware Weight Quantization) experiments.
+Python scripts validate manifests and inspect artifacts. (The `AWQOrchestrator` for AWQ quantization experiments was removed along with the whole AWQ path; see [AWQ Quantization Script](AWQ-Quantization-Script).)
 
 ### Quantization Parameters
 The system tracks several key quantization parameters defined in the manifest and managed by the scripts:
-- **Method**: The algorithm used (e.g., `awq`, `gguf`, `ternary`).
+- **Method**: The quantization/pack path used (e.g., `ternary`, `goz1`). AWQ/GPTQ were removed.
 - **Bits**: The bit width of the quantized weights (1, 2, 4, 8, etc.).
 - **Group Size**: Used for channel-wise quantization.
 - **Calibration Dataset**: The dataset used for activation statistics.
 
-Sources: [schemas/model_manifest.schema.json:200-230](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json#L200-L230), [scripts/quant_awq.py:100-146](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/scripts/quant_awq.py#L100-L146)
+Sources: [schemas/model_manifest.schema.json:200-230](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json#L200-L230)
 
 ## Summary
 

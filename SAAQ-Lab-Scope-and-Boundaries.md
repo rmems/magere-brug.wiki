@@ -66,7 +66,7 @@ The manifest defines the identity and quantization status of models. It is gover
 | `Metadata` | Versioning and provenance. | `schema_version`, `manifest_id` |
 | `ModelInfo` | Architecture classification. | `family`, `architecture` (dense/moe), `moe_layout` |
 | `Artifact` | Source and generated files. | `format` (gguf, safetensors), `checksum`, `dtype_summary` |
-| `Quantization` | Quantization parameters. | `method` (awq, gptq, ternary), `bits`, `group_size` |
+| `Quantization` | Quantization parameters. | `method` (ternary; AWQ/GPTQ removed), `bits`, `group_size` |
 
 Sources: [schemas/model_manifest.schema.json:15-180](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/schemas/model_manifest.schema.json#L15-L180), [crates/magere-cli/src/manifest.rs:7-60](https://github.com/rmems/magere-brug/blob/fe27f0e7190a70ca30d682cc435e24d75d71d67e/crates/magere-cli/src/manifest.rs#L7-L60)
 
