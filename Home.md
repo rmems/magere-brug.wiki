@@ -2,6 +2,8 @@
 
 # magere-brug
 
+[![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/magere-brug?branch=Main)
+
 **Spiking Adaptive Activity Quantization (SAAQ) lab** for selected MoE/SNN experiments — artifact registry, manifests, recipes, and neuromorphic validation.
 
 | | |
