@@ -1,12 +1,10 @@
-<!-- Cubic wiki source=rmems/magere-brug export=rmems-magere-brug-wiki-v1.md mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # Developer Guidelines and Agent Guidance
 
 `magere-brug` serves as a Spiking Adaptive Activity Quantization (SAAQ) laboratory. It is responsible for the artifact registry, manifest system, SAAQ recipes, and CPU-only Spiking Neural Network (SNN) validation components. Its primary purpose is to prepare and track quantization experiments for Mixture-of-Experts (MoE) and SNN architectures, rather than acting as a general-purpose model training framework.
 
 The project maintains strict boundaries between registry management, SAAQ calibration, and external neuromorphic inference engines. Developers and automated agents must adhere to the telemetry-oriented abstractions defined in the core crates to ensure compatibility with downstream tools like `myelin-accelerator` and `agoge-forger`.
 
-Sources: [AGENTS.md:5-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L5-L10), [README.md:3-8](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/README.md#L3-L8)
+Sources: [AGENTS.md:5-10](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/AGENTS.md#L5-L10), [README.md:3-8](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/README.md#L3-L8)
 
 ## Project Scope and Boundaries
 
@@ -18,7 +16,7 @@ Understanding the limits of `magere-brug` is critical for maintaining architectu
 *   **Experiment Tracking**: Managing calibration configurations and per-run handoff files.
 *   **Validation**: Providing tools for manifest schema compliance and artifact checksum verification.
 
-Sources: [AGENTS.md:12-19](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L12-L19), [README.md:10-16](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/README.md#L10-L16)
+Sources: [AGENTS.md:12-19](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/AGENTS.md#L12-L19), [README.md:10-16](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/README.md#L10-L16)
 
 ### Out-of-Scope Responsibilities
 Developers should avoid implementing the following within this repository:
@@ -27,7 +25,7 @@ Developers should avoid implementing the following within this repository:
 *   **Model Training**: General training logic belongs in `rmems/agoge-forger`.
 *   **Static Analysis**: Grok-specific checkpoint dissection is handled by `xai-dissect`.
 
-Sources: [AGENTS.md:21-26](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L21-L26), [README.md:18-24](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/README.md#L18-L24)
+Sources: [AGENTS.md:21-26](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/AGENTS.md#L21-L26), [README.md:18-24](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/README.md#L18-L24)
 
 ## Core Architecture and Data Flow
 
@@ -46,17 +44,17 @@ flowchart TD
     CAL --> MAN[Model Manifest]
 ```
 The diagram represents the telemetry-oriented abstraction used for SAAQ validation.
-Sources: [AGENTS.md:29-30](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L29-L30), [crates/magere-corinth-core/src/types.rs:81-88](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L81-L88), [crates/magere-corinth-core/src/projector.rs:56-62](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L56-L62)
+Sources: [AGENTS.md:29-30](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/AGENTS.md#L29-L30), [crates/magere-corinth-core/src/types.rs:81-88](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/types.rs#L81-L88), [crates/magere-corinth-core/src/projector.rs:56-62](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/projector.rs#L56-L62)
 
 ### SAAQ Update Rules
 The project supports multiple versions of SAAQ update logic for experiment tracking, primarily focused on populating `SnnLatentSnapshot` data for analysis in downstream scripts.
 
 | Rule Version | Description | Key Equation Components |
 | :--- | :--- | :--- |
-| `LegacyV1_0` | Baseline SAAQ rule | Activity pressure, membrane pressure, routing entropy |
-| `SaaqV1_5SqrtRate` | Updated rule | Sqrt of firing rate, previous delta Q |
+| `LegacyV1_0` (default) | Baseline SAAQ rule | `0.52·Δq_prev + 0.28·clamp(rate/24, 0, 1) + 0.12·clamp(dV/dt / 12, −1, 1) + 0.20·routing_entropy − 0.18` |
+| `SaaqV1_5SqrtRate` | v1.5 rule | `0.0573·sqrt(max(rate, 0)) + 0.496·Δq_prev` |
 
-Sources: [crates/magere-corinth-core/src/latent.rs:13-17](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/latent.rs#L13-L17), [crates/magere-corinth-core/src/latent.rs:81-94](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/latent.rs#L81-L94)
+Sources: [crates/magere-corinth-core/src/latent.rs:13-17](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/latent.rs#L13-L17), [crates/magere-corinth-core/src/latent.rs:94-108](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/latent.rs#L94-L108)
 
 ## Manifest and Registry System
 
@@ -93,7 +91,7 @@ classDiagram
     ModelInfo *-- MoELayout
 ```
 The relationship between manifest components as defined in the Rust implementation and JSON schema.
-Sources: [crates/magere-cli/src/manifest.rs:5-18](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L5-L18), [schemas/model_manifest.schema.json:11-15](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json#L11-L15)
+Sources: [crates/magere-cli/src/manifest.rs:5-18](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/manifest.rs#L5-L18), [schemas/model_manifest.schema.json:11-15](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/schemas/model_manifest.schema.json#L11-L15)
 
 ### Validation Requirements
 Automated agents must ensure all manifests pass the following checks:
@@ -102,7 +100,7 @@ Automated agents must ensure all manifests pass the following checks:
 3.  **Source Formats**: Limited to `safetensors`, `gguf`, `hf_repo`, or `local_dir`.
 4.  **Timestamps**: `created_at` must follow RFC3339 format.
 
-Sources: [crates/magere-cli/src/manifest.rs:159-204](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L159-L204), [scripts/check_required_fields.py:27-50](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/scripts/check_required_fields.py#L27-L50)
+Sources: [crates/magere-cli/src/manifest.rs:159-204](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/manifest.rs#L159-L204), [scripts/check_required_fields.py:27-50](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/scripts/check_required_fields.py#L27-L50)
 
 ## Implementation Constraints
 
@@ -111,7 +109,7 @@ Sources: [crates/magere-cli/src/manifest.rs:159-204](https://github.com/rmems/ma
 *   **Telemetry Preservation**: The telemetry-oriented abstraction in `magere-corinth-core` is a stable API and should not be reframed as a generic trainable block.
 *   **Deployment**: All changes must go through Pull Requests; direct pushes to `main` are prohibited.
 
-Sources: [AGENTS.md:28-36](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L28-L36), [AGENTS.md:46-47](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L46-L47)
+Sources: [AGENTS.md:28-36](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/AGENTS.md#L28-L36), [AGENTS.md:46-47](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/AGENTS.md#L46-L47)
 
 ## Key Data Structures
 
@@ -138,12 +136,12 @@ pub struct SnnLatentSnapshot {
     // ... environmental metrics
 }
 ```
-Sources: [crates/magere-corinth-core/src/types.rs:81-88](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L81-L88), [crates/magere-corinth-core/src/latent.rs:20-42](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/latent.rs#L20-L42)
+Sources: [crates/magere-corinth-core/src/types.rs:81-88](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/types.rs#L81-L88), [crates/magere-corinth-core/src/latent.rs:20-42](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/latent.rs#L20-L42)
 
 ### Projector Configuration
 The `Projector` converts high-dimensional spike activity into dense embeddings. It supports multiple `ProjectionMode` variants: `RateSum`, `TemporalHistogram`, `MembraneSnapshot`, and `SpikingTernary`.
 
-Sources: [crates/magere-corinth-core/src/projector.rs:18-28](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L18-L28), [crates/magere-corinth-core/src/projector.rs:76-88](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L76-L88)
+Sources: [crates/magere-corinth-core/src/projector.rs:18-28](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/projector.rs#L18-L28), [crates/magere-corinth-core/src/projector.rs:76-88](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/projector.rs#L76-L88)
 
 `magere-brug` provides the foundational registry and validation logic for SAAQ quantization. By strictly separating model metadata and CPU-based spiking validation from the high-performance CUDA inference and training logic located in sibling repositories, the project ensures a modular and reproducible experimental environment.
 
@@ -157,18 +155,18 @@ Sources: [crates/magere-corinth-core/src/projector.rs:18-28](https://github.com/
 
 The following files were used as context for generating this wiki page:
 
-- [README.md](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/README.md)
-- [AGENTS.md](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md)
-- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json)
-- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs)
-- [crates/magere-corinth-core/src/projector.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs)
-- [crates/magere-corinth-core/src/types.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs)
+- [README.md](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/README.md)
+- [AGENTS.md](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/AGENTS.md)
+- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/schemas/model_manifest.schema.json)
+- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/manifest.rs)
+- [crates/magere-corinth-core/src/projector.rs](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/projector.rs)
+- [crates/magere-corinth-core/src/types.rs](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/types.rs)
 
 </details>
 
 
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `9c899f9` (main @ 0.1.0)*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `710b50b` (main @ 0.1.0). Page body first mirrored from the Cubic AI Wiki export (`rmems-magere-brug-wiki-v1.md`); statements re-checked and source links pinned to `710b50b`.*

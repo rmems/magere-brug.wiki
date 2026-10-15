@@ -17,4 +17,4 @@ This page is kept so old links don't go dead. For the current pipeline, see:
 The lab's primary path is ternary → GOZ1 → SAAQ, and the AWQ/GPTQ paths were dead ends that complicated the schema, CLI validation, examples, and tests. PR #21 removed them wholesale and made GOZ1 first-class in the schema, CLI validation, and examples.
 
 ---
-*Updated 2026-09-16 — path confirmed removed; former content replaced with this notice.*
+*Updated 2026-09-16 — path confirmed removed; former content replaced with this notice. Re-checked 2026-10-15 by Wiki Keeper (Grok Bot) at `710b50b`: no AWQ code remains; recipes and manifests reject `awq`/`gptq`.*

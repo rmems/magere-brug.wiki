@@ -1,10 +1,8 @@
-<!-- Cubic wiki source=rmems/magere-brug export=rmems-magere-brug-wiki-v1.md mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # Grok Checkpoint Selection Rules
 
 The Grok Checkpoint Selection Rules define how specific tensors and layers within Grok-family models (such as Grok-1) are identified for Spiking Adaptive Activity Quantization (SAAQ) or preserved in higher precision. These rules are implemented as part of the `magere-grok-process` engine, which reimplements logic from `grok-ozempic` to convert heavyweight checkpoints into a spiking-friendly GOZ1 packed format.
 
-Sources: [crates/magere-grok-process/src/lib.rs:5-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/lib.rs#L5-L10), [AGENTS.md:14-14](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L14)
+Sources: [crates/magere-grok-process/src/lib.rs:5-10](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-grok-process/src/lib.rs#L5-L10), [AGENTS.md:14](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/AGENTS.md#L14)
 
 ## Manifest-Driven Selection
 
@@ -16,7 +14,7 @@ Tensors are sorted into three primary categories based on the manifest rules:
 *   **FP16 List:** Tensors held in 16-bit floating point for numerical stability (e.g., normalization layers).
 *   **Ternary Candidates:** Tensors eligible for conversion to ternary SNN weights, identified by block and slot.
 
-Sources: [crates/magere-grok-process/src/manifest.rs:10-21](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs#L10-L21), [crates/magere-grok-process/src/manifest.rs:114-125](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs#L114-L125)
+Sources: [crates/magere-grok-process/src/manifest.rs:10-21](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-grok-process/src/manifest.rs#L10-L21), [crates/magere-grok-process/src/manifest.rs:114-125](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-grok-process/src/manifest.rs#L114-L125)
 
 ### Selection Logic Flow
 The following diagram illustrates how the `magere-grok-process` pipeline uses selection rules to determine tensor treatment during quantization.
@@ -34,7 +32,7 @@ flowchart TD
     G --> H
 ```
 The selection logic determines whether a tensor remains in its original format, is converted to FP16, or is encoded as a ternary SNN weight.
-Sources: [crates/magere-grok-process/src/lib.rs:7-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/lib.rs#L7-L10), [crates/magere-grok-process/src/manifest.rs:12-21](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs#L12-L21)
+Sources: [crates/magere-grok-process/src/lib.rs:7-10](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-grok-process/src/lib.rs#L7-L10), [crates/magere-grok-process/src/manifest.rs:12-21](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-grok-process/src/manifest.rs#L12-L21)
 
 ## Model Architecture Metadata
 
@@ -48,7 +46,7 @@ Selection rules are constrained by the physical layout of the Grok model as defi
 | `num_blocks` | usize | Number of processing blocks |
 | `hidden_dim` | usize | Hidden dimension size (e.g., 6144 for Grok-1) |
 
-Sources: [crates/magere-grok-process/src/manifest.rs:25-34](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs#L25-L34), [manifests/examples/grok-1-future-plan.json:11-20](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/manifests/examples/grok-1-future-plan.json#L11-L20)
+Sources: [crates/magere-grok-process/src/manifest.rs:25-34](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-grok-process/src/manifest.rs#L25-L34), [manifests/examples/grok-1-future-plan.json:11-20](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/manifests/examples/grok-1-future-plan.json#L11-L20)
 
 ## Implementation of Selection Rules
 
@@ -67,11 +65,11 @@ pub struct Fp16Entry {
     pub reason: String,
 }
 ```
-Sources: [crates/magere-grok-process/src/manifest.rs:51-60](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs#L51-L60)
+Sources: [crates/magere-grok-process/src/manifest.rs:51-60](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-grok-process/src/manifest.rs#L51-L60)
 
 ### Ternary Candidate Identification
 Candidates for ternary conversion are identified by name and optionally by their structural location within the model's blocks and slots.
-Sources: [crates/magere-grok-process/src/manifest.rs:63-68](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs#L63-L68)
+Sources: [crates/magere-grok-process/src/manifest.rs:63-68](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-grok-process/src/manifest.rs#L63-L68)
 
 ## System Integration
 
@@ -102,13 +100,13 @@ classDiagram
     MoELayout --o ManifestModel : architecture="moe"
 ```
 The class diagram shows the relationship between manifest components and the MoE layout requirements for Grok models.
-Sources: [crates/magere-grok-process/src/manifest.rs:12-21](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs#L12-L21), [crates/magere-cli/src/manifest.rs:43-47](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L43-L47), [schemas/model_manifest.schema.json:344-358](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json#L344-L358)
+Sources: [crates/magere-grok-process/src/manifest.rs:12-21](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-grok-process/src/manifest.rs#L12-L21), [crates/magere-cli/src/manifest.rs:43-47](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/manifest.rs#L43-L47), [schemas/model_manifest.schema.json:344-358](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/schemas/model_manifest.schema.json#L344-L358)
 
 ## Summary
 
 Grok Checkpoint Selection Rules provide a deterministic framework for identifying tensors for quantization. By utilizing a three-tier precision system (Preserve, FP16, and Ternary), the system ensures that critical components like routers remain high-precision while bulk weights are converted into ternary spiking formats for neuromorphic acceleration. This process is validated against a schema-versioned manifest to ensure consistency across different model versions and experiments.
 
-Sources: [crates/magere-grok-process/src/lib.rs:5-12](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/lib.rs#L5-L12), [crates/magere-grok-process/src/manifest.rs:12-21](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-grok-process/src/manifest.rs#L12-L21)
+Sources: [crates/magere-grok-process/src/lib.rs:5-12](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-grok-process/src/lib.rs#L5-L12), [crates/magere-grok-process/src/manifest.rs:12-21](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-grok-process/src/manifest.rs#L12-L21)
 
 
 ## Data Management/Flow
@@ -120,17 +118,17 @@ Sources: [crates/magere-grok-process/src/lib.rs:5-12](https://github.com/rmems/m
 
 The following files were used as context for generating this wiki page:
 
-- [crates/magere-cli/src/main.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs)
-- [crates/magere-cli/src/registry.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/registry.rs)
-- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs)
-- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json)
-- [AGENTS.md](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md)
-- [README.md](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/README.md)
+- [crates/magere-cli/src/main.rs](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/main.rs)
+- [crates/magere-cli/src/registry.rs](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/registry.rs)
+- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/manifest.rs)
+- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/schemas/model_manifest.schema.json)
+- [AGENTS.md](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/AGENTS.md)
+- [README.md](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/README.md)
 </details>
 
 
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `9c899f9` (main @ 0.1.0)*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `710b50b` (main @ 0.1.0). Page body first mirrored from the Cubic AI Wiki export (`rmems-magere-brug-wiki-v1.md`); statements re-checked and source links pinned to `710b50b`.*

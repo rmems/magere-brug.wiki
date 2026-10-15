@@ -1,12 +1,10 @@
-<!-- Cubic wiki source=rmems/magere-brug export=rmems-magere-brug-wiki-v1.md mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # Local Inference Compatibility
 
 Local Inference Compatibility within the `magere-brug` project defines the framework and configuration required to execute Large Language Models (LLMs) and Spiking Neural Networks (SNNs) on local hardware. This system primarily facilitates Spiking Adaptive Activity Quantization (SAAQ) experiments and validation by providing structured stubs for local inference engines and a robust manifest system to track artifact compatibility.
 
 The project differentiates between local execution—handled by CPU-only SNN pipeline components—and cloud delegation. Local compatibility is managed through model manifests that specify backend support status, artifact formats (such as GGUF), and specific provider configurations for tools like `llama.cpp` and `vLLM`.
 
-Sources: [AGENTS.md:5-15](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L5-L15), [crates/magere-corinth-core/src/types.rs:150-155](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L150-L155), [README.md:1-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/README.md#L1-L10)
+Sources: [AGENTS.md:5-15](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/AGENTS.md#L5-L15), [crates/magere-corinth-core/src/types.rs:150-155](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/types.rs#L150-L155), [README.md:1-10](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/README.md#L1-L10)
 
 ## Local Execution Architecture
 
@@ -30,7 +28,7 @@ flowchart TD
     C3 --> G[SAAQ Validation]
 ```
 The diagram shows the routing of model execution based on the target type defined in the system metadata.
-Sources: [crates/magere-corinth-core/src/types.rs:141-155](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L141-L155), [configs/models/cloud/local-llamacpp.json:1-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/configs/models/cloud/local-llamacpp.json#L1-L10)
+Sources: [crates/magere-corinth-core/src/types.rs:141-155](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/types.rs#L141-L155), [configs/models/cloud/local-llamacpp.json:1-10](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/configs/models/cloud/local-llamacpp.json#L1-L10)
 
 ## Supported Local Backends
 
@@ -46,7 +44,7 @@ Compatibility with `llama.cpp` is centered on the GGUF format. Configuration stu
 | Status | Planned / Stub |
 | Typical Port | 8080 |
 
-Sources: [configs/models/cloud/local-llamacpp.json:10-30](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/configs/models/cloud/local-llamacpp.json#L10-L30), [configs/models/batch-a-gguf-routing.json:10-25](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/configs/models/batch-a-gguf-routing.json#L10-L25)
+Sources: [configs/models/cloud/local-llamacpp.json:10-30](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/configs/models/cloud/local-llamacpp.json#L10-L30), [configs/models/batch-a-gguf-routing.json:10-25](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/configs/models/batch-a-gguf-routing.json#L10-L25)
 
 ### 2. vLLM Compatibility
 For development and testing, `vLLM` stubs are used to represent local OpenAI-compatible API servers. These typically target models in `safetensors` or `vllm` specific formats.
@@ -57,7 +55,7 @@ For development and testing, `vLLM` stubs are used to represent local OpenAI-com
 | API Base | `http://localhost:8000/v1` |
 | Status | Planned |
 
-Sources: [configs/models/cloud/local-vllm.json:1-20](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/configs/models/cloud/local-vllm.json#L1-L20)
+Sources: [configs/models/cloud/local-vllm.json:1-20](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/configs/models/cloud/local-vllm.json#L1-L20)
 
 ## Artifact and Manifest Structure
 
@@ -82,7 +80,7 @@ classDiagram
     Manifest "1" *-- "1" BackendStatus : contains
 ```
 The class diagram represents the relationship between a model manifest and its backend support status.
-Sources: [crates/magere-cli/src/manifest.rs:7-20](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L7-L20), [schemas/model_manifest.schema.json:285-350](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json#L285-L350)
+Sources: [crates/magere-cli/src/manifest.rs:7-20](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/manifest.rs#L7-L20), [schemas/model_manifest.schema.json:285-350](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/schemas/model_manifest.schema.json#L285-L350)
 
 ### Compatibility Status Definitions
 The system uses specific strings to track the maturity of a local backend's support for a model:
@@ -91,7 +89,7 @@ The system uses specific strings to track the maturity of a local backend's supp
 *   **planned**: Intended for future local support.
 *   **not_applicable**: Format or backend is incompatible with the model architecture.
 
-Sources: [schemas/model_manifest.schema.json:416-431](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json#L416-L431), [crates/magere-cli/src/manifest.rs:107-115](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L107-L115)
+Sources: [schemas/model_manifest.schema.json:416-431](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/schemas/model_manifest.schema.json#L416-L431), [crates/magere-cli/src/manifest.rs:107-115](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/manifest.rs#L107-L115)
 
 ## Local Configuration Elements
 
@@ -108,7 +106,7 @@ pub struct ModelConfig {
     pub routing_mode: RoutingMode,
 }
 ```
-Sources: [crates/magere-corinth-core/src/types.rs:114-125](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L114-L125)
+Sources: [crates/magere-corinth-core/src/types.rs:114-125](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/types.rs#L114-L125)
 
 ### Artifact Validation Logic
 The `magere-cli` provides validation to ensure local artifacts are correctly formatted before inference. Valid local source formats include `safetensors`, `gguf`, `hf_repo`, and `local_dir`.
@@ -125,12 +123,12 @@ sequenceDiagram
     L-->>CLI: Success/Failure
 ```
 The sequence diagram illustrates the validation workflow for local model artifacts.
-Sources: [crates/magere-cli/src/manifest.rs:140-180](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L140-L180), [crates/magere-cli/src/main.rs:25-50](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs#L25-L50)
+Sources: [crates/magere-cli/src/manifest.rs:140-180](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/manifest.rs#L140-L180), [crates/magere-cli/src/main.rs:26-51](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/main.rs#L26-L51)
 
 ## Conclusion
 Local Inference Compatibility in `magere-brug` is a manifest-driven system that prepares artifacts for SAAQ experiments. By standardizing backend status and providing configuration stubs for local servers like `llama.cpp` and `vLLM`, the project ensures that quantization recipes can be validated against a consistent local environment before deployment.
 
-Sources: [AGENTS.md:1-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L1-L10), [README.md:1-5](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/README.md#L1-L5)
+Sources: [AGENTS.md:1-10](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/AGENTS.md#L1-L10), [README.md:1-5](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/README.md#L1-L5)
 
 ### Batch Routing and File Systems
 
@@ -139,17 +137,17 @@ Sources: [AGENTS.md:1-10](https://github.com/rmems/magere-brug/blob/9c899f97127b
 
 The following files were used as context for generating this wiki page:
 
-- [configs/models/batch-a-gguf-routing.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/configs/models/batch-a-gguf-routing.json)
-- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json)
-- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs)
-- [manifests/examples/redpajama-incite-7b-chat.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/manifests/examples/redpajama-incite-7b-chat.json)
-- [configs/models/cloud/openai-compat.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/configs/models/cloud/openai-compat.json)
-- [crates/magere-cli/src/main.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs)
+- [configs/models/batch-a-gguf-routing.json](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/configs/models/batch-a-gguf-routing.json)
+- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/schemas/model_manifest.schema.json)
+- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/manifest.rs)
+- [manifests/examples/redpajama-incite-7b-chat.json](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/manifests/examples/redpajama-incite-7b-chat.json)
+- [configs/models/cloud/openai-compat.json](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/configs/models/cloud/openai-compat.json)
+- [crates/magere-cli/src/main.rs](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/main.rs)
 </details>
 
 
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `9c899f9` (main @ 0.1.0)*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `710b50b` (main @ 0.1.0). Page body first mirrored from the Cubic AI Wiki export (`rmems-magere-brug-wiki-v1.md`); statements re-checked and source links pinned to `710b50b`.*

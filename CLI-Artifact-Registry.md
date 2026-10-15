@@ -1,12 +1,10 @@
-<!-- Cubic wiki source=rmems/magere-brug export=rmems-magere-brug-wiki-v1.md mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # CLI Artifact Registry
 
 The CLI Artifact Registry is a central component of the `magere-brug` laboratory, designed to track model metadata, quantization recipes, and artifact provenance for Spiking Adaptive Activity Quantization (SAAQ) experiments. It provides a structured system for registering models, validating their manifests against a formal JSON schema, and maintaining a persistent registry of all managed artifacts.
 
 The registry operates within the `magere-cli` crate, serving as the primary interface for researchers to document model identities, source formats (such as Safetensors or GGUF), and the status of generated quantized artifacts. It ensures consistency across the experiment lifecycle by enforcing strict validation rules on model architectures (Dense vs. MoE) and checksum integrity.
 
-Sources: [README.md:3-8](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/README.md#L3-L8), [AGENTS.md:5-9](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md#L5-L9), [crates/magere-cli/src/main.rs:1-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs#L1-L10)
+Sources: [README.md:3-8](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/README.md#L3-L8), [AGENTS.md:5-9](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/AGENTS.md#L5-L9), [crates/magere-cli/src/main.rs:1-11](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/main.rs#L1-L11)
 
 ## Architecture and Components
 
@@ -26,6 +24,7 @@ classDiagram
         +u32 version
         +HashMap models
         +register(Manifest)
+        +register_or_update(Manifest) bool
         +lookup(slug)
         +to_json_pretty()
     }
@@ -48,11 +47,11 @@ classDiagram
     ArtifactRegistry "1" *-- "many" RegistryEntry
     RegistryEntry ..> Manifest : references
 ```
-Sources: [crates/magere-cli/src/registry.rs:6-23](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/registry.rs#L6-L23), [crates/magere-cli/src/manifest.rs:5-17](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L5-L17)
+Sources: [crates/magere-cli/src/registry.rs:6-23](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/registry.rs#L6-L23), [crates/magere-cli/src/manifest.rs:5-17](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/manifest.rs#L5-L17)
 
 ## Command Line Interface
 
-The `magere` CLI tool provides four primary subcommands to interact with the registry and its manifests.
+The `magere` CLI has four manifest commands that touch the registry and its manifests (plus `run-saaq` and `recipe`, covered on [SAAQ Runner](SAAQ-Runner) and [Recipe Pipeline](Recipe-Pipeline)).
 
 | Command | Argument | Description |
 | :--- | :--- | :--- |
@@ -60,12 +59,15 @@ The `magere` CLI tool provides four primary subcommands to interact with the reg
 | `register` | `<FILE> [--registry PATH]` | Enrolls a model into the artifact registry, ensuring no slug collisions. |
 | `inspect` | `<FILE>` | Outputs a human-readable summary of the manifest's contents. |
 | `verify` | `<FILE> <SHA256>` | Verifies the physical integrity of an artifact file using SHA256. |
+| `recipe apply` | `<FILE> [-r/--registry PATH]` | For `register` recipes: upserts via `register_or_update` (idempotent replay), copies the manifest and writes a combine-for-AI handoff. See [Recipe Pipeline](Recipe-Pipeline). |
 
-Sources: [crates/magere-cli/src/main.rs:20-53](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs#L20-L53)
+Sources: [crates/magere-cli/src/main.rs:21-54](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/main.rs#L21-L54)
 
 ### Registration Workflow
 
-When a user registers a model, the CLI performs a validation check before updating the persistent `registry.json` file.
+`magere register` uses `ArtifactRegistry::register`, which refuses an existing slug. `magere recipe apply` on a `register` recipe uses `register_or_update` instead: it replaces the entry for an existing slug, keeps `registered_at` when the `manifest_id` is unchanged, and the recipe path refuses to move a `manifest_id` that is already registered to a different slug. The registry is then written atomically (temp file + persist).
+
+When a user runs `magere register`, the CLI performs a validation check before updating the persistent `registry.json` file.
 
 ```mermaid
 flowchart TD
@@ -79,7 +81,7 @@ flowchart TD
     Map --> Save[Write Updated registry.json]
     Save --> Success[Print Success Message]
 ```
-Sources: [crates/magere-cli/src/main.rs:101-125](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs#L101-L125), [crates/magere-cli/src/registry.rs:31-50](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/registry.rs#L31-L50)
+Sources: [crates/magere-cli/src/main.rs:107-138](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/main.rs#L107-L138), [crates/magere-cli/src/registry.rs:31-50](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/registry.rs#L31-L50)
 
 ## Manifest Schema and Validation
 
@@ -91,7 +93,7 @@ The registry enforces a strict schema defined in `schemas/model_manifest.schema.
 3.  **Temporal Integrity:** Manifests must include an RFC3339-compliant `created_at` timestamp.
 4.  **Identity:** `manifest_id`, `slug`, `name`, and `family` are mandatory strings.
 
-Sources: [schemas/model_manifest.schema.json:11-100](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json#L11-L100), [crates/magere-cli/src/manifest.rs:141-180](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L141-L180)
+Sources: [schemas/model_manifest.schema.json:11-100](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/schemas/model_manifest.schema.json#L11-L100), [crates/magere-cli/src/manifest.rs:141-180](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/manifest.rs#L141-L180)
 
 ### Artifact Tracking
 The registry distinguishes between the **Source Artifact** (the original model) and the **Generated Artifact** (the result of quantization).
@@ -103,7 +105,7 @@ The registry distinguishes between the **Source Artifact** (the original model) 
 | `checksum` | Object | SHA256 or MD5 hashes for verification. |
 | `shard_info` | Object | Metadata for sharded models (count, sizes, paths). |
 
-Sources: [schemas/model_manifest.schema.json:133-210](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json#L133-L210), [crates/magere-cli/src/manifest.rs:72-108](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L72-L108)
+Sources: [schemas/model_manifest.schema.json:133-210](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/schemas/model_manifest.schema.json#L133-L210), [crates/magere-cli/src/manifest.rs:72-108](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/manifest.rs#L72-L108)
 
 ## SAAQ Experiment Linkage
 
@@ -120,10 +122,10 @@ graph TD
         B[Backend Status]
     end
     S --> |Expert Utilization| R[Routing Analysis]
-    Q --> |Method: Ternary/GOZ1| P[Pipeline Execution]
+    Q --> |"Method: ternary / binary / saaq"| P[Pipeline Execution]
     B --> |Kernel: Binary/SAAQ| M[Myelin Accelerator]
 ```
-Sources: [schemas/model_manifest.schema.json:289-345](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json#L289-L345), [crates/magere-cli/src/manifest.rs:122-138](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs#L122-L138)
+Sources: [schemas/model_manifest.schema.json:289-345](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/schemas/model_manifest.schema.json#L289-L345), [crates/magere-cli/src/manifest.rs:122-138](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/manifest.rs#L122-L138)
 
 ## Summary
 
@@ -136,18 +138,18 @@ The CLI Artifact Registry serves as the foundational data management layer for `
 
 The following files were used as context for generating this wiki page:
 
-- [crates/magere-cli/src/main.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/main.rs)
-- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs)
-- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/schemas/model_manifest.schema.json)
-- [scripts/check_artifact_shape.py](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/scripts/check_artifact_shape.py)
-- [scripts/check_required_fields.py](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/scripts/check_required_fields.py)
-- [AGENTS.md](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md)
+- [crates/magere-cli/src/main.rs](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/main.rs)
+- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/manifest.rs)
+- [schemas/model_manifest.schema.json](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/schemas/model_manifest.schema.json)
+- [scripts/check_artifact_shape.py](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/scripts/check_artifact_shape.py)
+- [scripts/check_required_fields.py](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/scripts/check_required_fields.py)
+- [AGENTS.md](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/AGENTS.md)
 
 </details>
 
 
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `9c899f9` (main @ 0.1.0)*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `710b50b` (main @ 0.1.0). Page body first mirrored from the Cubic AI Wiki export (`rmems-magere-brug-wiki-v1.md`); statements re-checked and source links pinned to `710b50b`.*

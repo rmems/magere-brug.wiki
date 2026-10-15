@@ -1,12 +1,10 @@
-<!-- Cubic wiki source=rmems/magere-brug export=rmems-magere-brug-wiki-v1.md mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # SNN Funnel and Latent GIF Layers
 
 The SNN Funnel and Latent GIF (Generalized Integrate-and-Fire) layers form the core CPU-only Spiking Neural Network (SNN) validation pipeline within `magere-corinth-core`. This system is designed to ingest telemetry snapshots, transform them into spike trains, and integrate those spikes through adaptive hidden layers to produce embeddings and latent metrics for Spiking Adaptive Activity Quantization (SAAQ) calibration.
 
 The pipeline facilitates a transition from raw telemetry events to dense embeddings used by expert routers, while simultaneously calculating delta-quantization ($\Delta Q$) targets based on population firing rates and membrane potential dynamics.
 
-Sources: [crates/magere-corinth-core/src/lib.rs:1-29](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/lib.rs#L1-L29), [crates/magere-corinth-core/src/funnel.rs:1-10](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/funnel.rs#L1-L10)
+Sources: [crates/magere-corinth-core/src/lib.rs:1-29](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/lib.rs#L1-L29), [crates/magere-corinth-core/src/funnel.rs:1-10](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/funnel.rs#L1-L10)
 
 ## Architecture and Data Flow
 
@@ -28,7 +26,7 @@ flowchart TD
     end
 ```
 *The data flow from raw telemetry to latent calibration snapshots.*
-Sources: [crates/magere-corinth-core/src/lib.rs:8-25](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/lib.rs#L8-L25), [crates/magere-corinth-core/src/funnel.rs:163-190](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/funnel.rs#L163-L190)
+Sources: [crates/magere-corinth-core/src/lib.rs:8-25](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/lib.rs#L8-L25), [crates/magere-corinth-core/src/funnel.rs:163-190](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/funnel.rs#L163-L190)
 
 ## Telemetry Funnel Components
 
@@ -40,7 +38,7 @@ The `TelemetryEncoder` converts snapshots into ternary events (+1, 0, -1). These
 *   **Positive Spike (+1):** Maps to neurons at `channel_base` and `channel_base + 1`.
 *   **Negative Spike (-1):** Maps to neurons at `channel_base + 2` and `channel_base + 3`.
 
-Sources: [crates/magere-corinth-core/src/funnel.rs:43-70](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/funnel.rs#L43-L70), [crates/magere-corinth-core/src/telemetry.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/telemetry.rs)
+Sources: [crates/magere-corinth-core/src/funnel.rs:43-70](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/funnel.rs#L43-L70), [crates/magere-corinth-core/src/telemetry.rs](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/telemetry.rs)
 
 ### Sparse GIF Hidden Layer
 The `SparseGifHiddenLayer` contains 2048 hidden neurons. It integrates the input spike train using a Generalized Integrate-and-Fire (GIF) model with internal adaptation and leak factors.
@@ -53,7 +51,7 @@ The `SparseGifHiddenLayer` contains 2048 hidden neurons. It integrates the input
 | `leak` | 0.92 | Membrane leak factor |
 | `threshold_base` | 0.65 | Base firing threshold before adaptation |
 
-Sources: [crates/magere-corinth-core/src/funnel.rs:4-80](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/funnel.rs#L4-L80)
+Sources: [crates/magere-corinth-core/src/funnel.rs:4-80](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/funnel.rs#L4-L80)
 
 ```rust
 // SparseGifHiddenLayer Integration Logic
@@ -68,7 +66,7 @@ if self.membrane[hidden] >= threshold {
     self.adaptation[hidden] += 1.0;
 }
 ```
-Sources: [crates/magere-corinth-core/src/funnel.rs:125-136](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/funnel.rs#L125-L136)
+Sources: [crates/magere-corinth-core/src/funnel.rs:125-136](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/funnel.rs#L125-L136)
 
 ## Latent Calibration and SAAQ Rules
 
@@ -80,7 +78,7 @@ The system supports multiple versions of the SAAQ update logic:
 1.  **LegacyV1_0:** A multi-factor rule incorporating population firing rate (activity pressure), membrane change ($\Delta V / \Delta t$), and routing entropy.
 2.  **SaaqV1_5SqrtRate:** A refined rule that primarily evolves $\Delta Q$ based on the square root of the average population firing rate.
 
-Sources: [crates/magere-corinth-core/src/latent.rs:12-70](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/latent.rs#L12-L70)
+Sources: [crates/magere-corinth-core/src/latent.rs:12-70](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/latent.rs#L12-L70)
 
 ### Latent Snapshot Structure
 The `SnnLatentSnapshot` captures the internal state of the SNN alongside hardware telemetry.
@@ -92,7 +90,7 @@ The `SnnLatentSnapshot` captures the internal state of the SNN alongside hardwar
 | `routing_entropy` | Normalized entropy of expert weights | Derived from `ModelOutput` |
 | `saaq_delta_q_target` | The calculated quantization adjustment | SAAQ Update Rule |
 
-Sources: [crates/magere-corinth-core/src/latent.rs:20-40](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/latent.rs#L20-L40)
+Sources: [crates/magere-corinth-core/src/latent.rs:20-40](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/latent.rs#L20-L40)
 
 ## Projector Layer
 
@@ -106,7 +104,7 @@ The projector supports different aggregation strategies to generate the embeddin
 *   **MembraneSnapshot:** Direct linear projection of post-step membrane potentials.
 *   **SpikingTernary:** Uses a secondary GIF integration to produce sparse $\{-1, 0, 1\}$ ternary spikes.
 
-Sources: [crates/magere-corinth-core/src/projector.rs:9-25](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L9-L25), [crates/magere-corinth-core/src/types.rs:11-13](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L11-L13)
+Sources: [crates/magere-corinth-core/src/projector.rs:9-25](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/projector.rs#L9-L25), [crates/magere-corinth-core/src/types.rs:11-13](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/types.rs#L11-L13)
 
 ### Feature Vector Construction
 The feature vector used for projection is a concatenated representation of SNN activity:
@@ -115,7 +113,7 @@ The feature vector used for projection is a concatenated representation of SNN a
 3.  **Clamped Potentials:** Clamped to $[0, 1]$.
 4.  **Adaptive Bank:** 5 Izhikevich neuron potentials.
 
-Sources: [crates/magere-corinth-core/src/projector.rs:135-215](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs#L135-L215)
+Sources: [crates/magere-corinth-core/src/projector.rs:137-217](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/projector.rs#L137-L217)
 
 ## Implementation Details
 
@@ -140,12 +138,12 @@ sequenceDiagram
     deactivate Dual
 ```
 *Sequence diagram of dual-rule latent observation.*
-Sources: [crates/magere-corinth-core/src/latent.rs:165-210](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/latent.rs#L165-L210)
+Sources: [crates/magere-corinth-core/src/latent.rs:165-210](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/latent.rs#L165-L210)
 
 ### Summary
 The SNN Funnel and Latent GIF Layers provide a robust CPU-based validation environment for SAAQ. By transforming raw telemetry into structured spike activity, the system enables deterministic evaluation of adaptive quantization rules (`SaaqUpdateRule`) and generates the dense embeddings (`Projector`) necessary for neuromorphic-ANN fusion in MoE architectures.
 
-Sources: [crates/magere-corinth-core/src/lib.rs:1-35](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/lib.rs#L1-L35), [crates/magere-corinth-core/src/types.rs:120-150](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs#L120-L150)
+Sources: [crates/magere-corinth-core/src/lib.rs:1-35](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/lib.rs#L1-L35), [crates/magere-corinth-core/src/types.rs:120-150](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/types.rs#L120-L150)
 
 ### SAAQ Projector Module
 
@@ -154,16 +152,16 @@ Sources: [crates/magere-corinth-core/src/lib.rs:1-35](https://github.com/rmems/m
 
 The following files were used as context for generating this wiki page:
 
-- [crates/magere-corinth-core/src/projector.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/projector.rs)
-- [crates/magere-corinth-core/src/types.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/types.rs)
-- [crates/magere-corinth-core/src/latent.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-corinth-core/src/latent.rs)
-- [AGENTS.md](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/AGENTS.md)
-- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/9c899f97127be87ec82e6eec2d1a70889f1b9317/crates/magere-cli/src/manifest.rs)
+- [crates/magere-corinth-core/src/projector.rs](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/projector.rs)
+- [crates/magere-corinth-core/src/types.rs](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/types.rs)
+- [crates/magere-corinth-core/src/latent.rs](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/src/latent.rs)
+- [AGENTS.md](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/AGENTS.md)
+- [crates/magere-cli/src/manifest.rs](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/manifest.rs)
 </details>
 
 
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `9c899f9` (main @ 0.1.0)*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `710b50b` (main @ 0.1.0). Page body first mirrored from the Cubic AI Wiki export (`rmems-magere-brug-wiki-v1.md`); statements re-checked and source links pinned to `710b50b`.*

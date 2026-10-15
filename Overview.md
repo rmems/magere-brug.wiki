@@ -1,5 +1,3 @@
-<!-- Cubic wiki source=rmems/magere-brug export=rmems-magere-brug-wiki-v1.md mirrored_by=Grok Build: Grok 4.5 (high) -->
-
 # Overview
 
 **magere-brug** is a Spiking Adaptive Activity Quantization (SAAQ) lab for MoE/SNN quantization experiments: artifact registry, manifests, recipes, and CPU-only SNN validation (`magere-corinth-core`).
@@ -7,31 +5,26 @@
 | | |
 |--|--|
 | **Repo** | https://github.com/rmems/magere-brug |
-| **Package tip** | `9c899f9` (v0.1.0) |
-| **Cubic AI Wiki** | [https://www.cubic.dev/wiki/rmems/magere-brug](https://www.cubic.dev/wiki/rmems/magere-brug) |
-| **Local export** | `rmems-magere-brug-wiki-v1.md` |
-| **Maintained by** | Grok Build: Grok 4.5 (high) |
+| **Package tip** | `710b50b` (v0.1.0) |
+| **Binary** | `magere` (`crates/magere-cli`) |
 
 ## Start here
 
 - [Home](Home)
+- [System Architecture Overview](System-Architecture-Overview)
+- [Recipe Pipeline](Recipe-Pipeline)
+- [SAAQ Runner](SAAQ-Runner)
 - [Project Overview](Project-Overview)
 - [SAAQ Lab Scope and Boundaries](SAAQ-Lab-Scope-and-Boundaries)
-- [Developer Guidelines and Agent Guidance](Developer-Guidelines-and-Agent-Guidance)
-- [System Architecture Overview](System-Architecture-Overview)
 - [Rust Workspace and Dependencies](Rust-Workspace-and-Dependencies)
-- [magere-bridge Application Entrypoint](magere-bridge-Application-Entrypoint)
-- [Telemetry Abstraction and Metrics](Telemetry-Abstraction-and-Metrics)
 - [SNN Funnel and Latent GIF Layers](SNN-Funnel-and-Latent-GIF-Layers)
 
 ## Mission
 
-Owns artifact registry, SAAQ recipes, calibration config, experiment logs, and CPU-only SNN validation. Does **not** own CUDA neuromorphic kernels, general training, or Grok-family checkpoint analysis.
-
-
+Owns the artifact registry, SAAQ recipes, calibration config, experiment run logs and handoff files, and CPU-only SNN validation. Does **not** own CUDA neuromorphic kernels (`myelin-accelerator`), benchmark scoring (`combine-for-AI`), general training (`agoge-forger`), or Grok-family checkpoint analysis (`xai-dissect`).
 
 ---
 
-*Last updated: 2026-08-02*
-*Updated by: Grok Build: Grok 4.5 (high)*
-*Sources: Cubic AI Wiki (https://www.cubic.dev/wiki/rmems/magere-brug) · local export `rmems-magere-brug-wiki-v1.md` · package tip `9c899f9` (main @ 0.1.0)*
+*Last updated: 2026-10-15*
+*Updated by: Wiki Keeper (Grok Bot), written from the code*
+*Sources: package tip `710b50b` (main @ 0.1.0)*
