@@ -39,12 +39,10 @@ flowchart TD
     SAAQ --> Corinth["magere-corinth-core (CPU-only)"]
     Corinth --> Out["latent_telemetry.csv + run_manifest.json"]
     Register --> Handoff["combine-for-AI handoff JSON"]
-    subgraph Planned["Not executable at 710b50b"]
-        GOZ1["GOZ1 pack via magere-grok-process (issue #19)"]
-    end
-    Register -.-> GOZ1
+    CLI --> Pack["magere pack-goz1 (PR #23)"]
+    Pack --> GOZ1["skeleton GOZ1 shell + manifest (status: planned)"]
 ```
-Manifests record artifact states (`planned`, `running`, `success`, `failed`, `skipped`); nothing in the image changes those states automatically. GOZ1 packing is not wired into the CLI yet.
+Manifests record artifact states (`planned`, `running`, `success`, `failed`, `skipped`); nothing in the image changes those states automatically. Since PR #23 (`80e3eec`) the `magere` binary the image ships includes `pack-goz1`, which links the GPL-3.0-or-later `magere-grok-process`; the PR asks for a licensing decision before a release or Docker image ships, and none is recorded yet. Its packs are placeholder shells written with `status: planned` (see [GOZ1 Manifests](GOZ1-Manifests#running-a-pack-magere-pack-goz1)).
 Sources: [schemas/model_manifest.schema.json:173-180](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/schemas/model_manifest.schema.json#L173-L180), [crates/magere-cli/src/manifest.rs:250-285](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/manifest.rs#L250-L285)
 
 ## Manifest and Metadata Management
@@ -125,6 +123,6 @@ The `magere-brug` Docker infrastructure provides a standardized lab environment 
 
 ---
 
-*Last updated: 2026-10-15*
+*Last updated: 2026-10-16*
 *Updated by: Wiki Keeper (Grok Bot), written from the code*
-*Sources: package tip `710b50b` (main @ 0.1.0). Page body first mirrored from the Cubic AI Wiki export (`rmems-magere-brug-wiki-v1.md`); statements re-checked and source links pinned to `710b50b`.*
+*Sources: package tip `80e3eec` (main @ 0.1.0; pack-goz1 note from PR #23). Page body first mirrored from the Cubic AI Wiki export (`rmems-magere-brug-wiki-v1.md`); statements re-checked and source links pinned to `710b50b`.*

@@ -10,7 +10,7 @@ A Cargo workspace (`members = ["crates/*"]`, `resolver = "3"`, edition 2024, ver
 
 | Crate | Kind | License | Role |
 |-------|------|---------|------|
-| `magere-cli` | binary `magere` | workspace (Apache-2.0 OR MIT) | Manifest validate/inspect/register/verify, recipe validate/inspect/apply, `run-saaq` |
+| `magere-cli` | binary `magere` | none declared in its `Cargo.toml` (links the GPL crate below since PR #23) | Manifest validate/inspect/register/verify, recipe validate/inspect/apply, `run-saaq`, `pack-goz1` |
 | `magere-corinth-core` | library | Apache-2.0 OR MIT | CPU-only SNN pipeline: `TelemetryEncoder`, `TelemetryFunnel`, `SparseGifHiddenLayer`, `Projector`, `SnnLatentCalibrator` |
 | `magere-grok-process` | library | **GPL-3.0-or-later** | Grok-1 GOZ1 layout, ternary/F16 quantisers, `DissectManifest` parsing. `run_quantize` is still a skeleton |
 | `magere-bridge` | binary | none declared | Stub: `main` prints `Hello, world!` (see [magere-bridge](magere-bridge-Application-Entrypoint)) |
@@ -21,14 +21,14 @@ Sources: [Cargo.toml](https://github.com/rmems/magere-brug/blob/710b50b229de4b92
 
 ## Crate dependencies
 
-Only one in-workspace edge exists: `magere-cli` depends on `magere-corinth-core` (used by the SAAQ runner). `magere-grok-process` is not linked into the CLI at `710b50b`; the pack CLI that would link it is open work (issue #19).
+Two in-workspace edges exist: `magere-cli` depends on `magere-corinth-core` (SAAQ runner) and, since PR #23 (`80e3eec`), on `magere-grok-process` (the `pack-goz1` runner in `crates/magere-cli/src/pack/`). `magere-grok-process` is GPL-3.0-or-later while the workspace root and `magere-corinth-core` are `Apache-2.0 OR MIT`, so the distributed `magere` binary now links GPL code. PR #23 flags this as needing an explicit licensing decision before a release or Docker image ships; no decision is recorded in the repo yet ([crates/magere-cli/Cargo.toml](https://github.com/rmems/magere-brug/blob/80e3eecd3f36dea9e4c7a07b7e89326ea9afbfad/crates/magere-cli/Cargo.toml)).
 
 ```mermaid
 flowchart LR
     CLI["magere-cli (bin: magere)"] -->|"path dep"| CORE["magere-corinth-core"]
     GROK["magere-grok-process (GPL-3.0-or-later)"]
     BRIDGE["magere-bridge (stub)"]
-    CLI -.->|"pack CLI, issue #19 (not wired)"| GROK
+    CLI -->|"path dep (pack-goz1)"| GROK
     SCHEMA["schemas/recipe.schema.json"] -->|"include_str! at build"| CLI
 ```
 
@@ -37,13 +37,14 @@ flowchart LR
 | Command | Module | Notes |
 |---------|--------|-------|
 | `validate <FILE>` | `main.rs` → `Manifest::validate` | Hand-written Rust checks in `manifest.rs`; the clap help says "against the JSON schema", but no JSON Schema engine runs for manifests |
-| `register <FILE> [-r PATH]` | `main.rs` → `ArtifactRegistry::register` | Defaults to `registry.json` in the working directory; errors on an existing slug |
-| `inspect <FILE>` | `main.rs` | Text summary |
+| `register <FILE> [-r PATH]` | `main.rs` → `ArtifactRegistry::register_at` | Defaults to `registry.json` in the working directory; errors on an existing slug; stores the manifest path on the entry |
+| `inspect <FILE>` | `main.rs` | Text summary; ends with `metadata.description` so a skeleton pack's caveat is shown |
 | `verify <FILE> <SHA256>` | `checksum.rs` | SHA-256 only |
 | `run-saaq <RECIPE> [--output-dir PATH]` | `saaq.rs` | See [SAAQ Runner](SAAQ-Runner) |
+| `pack-goz1 <RECIPE> [-r/--registry PATH] [-o/--output-dir PATH]` | `pack/` | Runs a pack recipe with a `pack` block; writes a skeleton GOZ1 shell, its manifest (`status: planned`), and a registry entry. See [GOZ1 Manifests](GOZ1-Manifests#running-a-pack-magere-pack-goz1) |
 | `recipe validate\|inspect\|apply` | `recipe/` | See [Recipe Pipeline](Recipe-Pipeline) |
 
-Sources: [crates/magere-cli/src/main.rs:20-72](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/main.rs#L20-L72), [crates/magere-cli/src/manifest.rs:214-218](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/manifest.rs#L214-L218)
+Sources: [crates/magere-cli/src/main.rs:22-84](https://github.com/rmems/magere-brug/blob/80e3eecd3f36dea9e4c7a07b7e89326ea9afbfad/crates/magere-cli/src/main.rs#L22-L84), [crates/magere-cli/src/manifest.rs:214-218](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/manifest.rs#L214-L218)
 
 ## Data flow: manifests → recipes → SAAQ → handoff
 
@@ -55,14 +56,16 @@ flowchart TD
     RV --> T{"recipe type"}
     T -->|"register"| REG["recipe apply: registry + manifests/ID.json + handoff/ID.json"]
     T -->|"saaq"| SAAQ["run-saaq (or recipe apply)"]
-    T -->|"goz1_pack / ternary_pack"| P19["not implemented: issue #19"]
+    T -->|"goz1_pack / ternary_pack (recipe apply refuses)"| PACK["magere pack-goz1 (needs a pack block)"]
+    PACK --> GROKQ["magere-grok-process run_quantize (skeleton)"]
+    GROKQ --> GOZ["NAME.goz1 + NAME.manifest.json (status: planned) + registry entry"]
     T -->|"gguf_export"| GE["placeholder"]
     SAAQ --> CORE["magere-corinth-core pipeline"]
     CORE --> OUT["latent_telemetry.csv + run_manifest.json"]
     REG --> H["combine-for-AI handoff (magere-brug/combine-for-ai-handoff/1)"]
 ```
 
-The primary path the docs describe is **packable source → ternary pack (`magere-grok-process`) → GOZ1 → SAAQ (`magere-corinth-core`) → handoff (`combine-for-AI`)**. At `710b50b` the pack step is not executable; GOZ1 packs are recorded in manifests (see [GOZ1 Manifests](GOZ1-Manifests)) and the SAAQ step runs on telemetry, not on weights.
+The primary path the docs describe is **packable source → ternary pack (`magere-grok-process`) → GOZ1 → SAAQ (`magere-corinth-core`) → handoff (`combine-for-AI`)**. At `80e3eec` the pack step runs through `magere pack-goz1`, but `run_quantize` still emits placeholder payloads, so the output is a structurally valid GOZ1 shell, not a checkpoint (see [GOZ1 Manifests](GOZ1-Manifests)). The SAAQ step runs on telemetry, not on weights.
 
 ## SAAQ validation pipeline (per tick)
 
@@ -94,6 +97,6 @@ The projector's Xavier-style init uses a deliberately truncated golden-ratio lit
 
 ---
 
-*Last updated: 2026-10-15*
+*Last updated: 2026-10-16*
 *Updated by: Wiki Keeper (Grok Bot), written from the code*
-*Sources: package tip `710b50b` (main @ 0.1.0). Rewritten from the code; the earlier Cubic-mirrored page showed a "Quantization Orchestrator" step that does not exist.*
+*Sources: package tip `80e3eec` (main @ 0.1.0; PR #23 pack-goz1). Rewritten from the code; the earlier Cubic-mirrored page showed a "Quantization Orchestrator" step that does not exist.*

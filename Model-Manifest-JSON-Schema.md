@@ -85,25 +85,32 @@ The system requires the following fields for a valid manifest:
 
 Sources: [crates/magere-cli/src/manifest.rs:158-199](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/manifest.rs#L158-L199), [scripts/check_required_fields.py:35-103](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/scripts/check_required_fields.py#L35-L103)
 
-### Quantization Planning Flow
-The following sequence demonstrates how a manifest is used during a GOZ1 pack registration flow. (The old AWQ-orchestrator sequence was retired with the AWQ path.)
+### GOZ1 pack flow (`magere pack-goz1`)
+This is how a manifest is produced and registered by the pack runner added in PR #23 (`80e3eec`). (The old AWQ-orchestrator sequence was retired with the AWQ path.)
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Inspector as "Safetensors Inspector"
-    participant Orchestrator as "magere CLI"
-    participant CLI as "magere-cli"
-    
-    User->>Inspector: Inspect source artifact
-    Inspector-->>User: Return tensor/dtype metadata
-    User->>Orchestrator: Plan quantization run
-    Orchestrator->>Orchestrator: Create Manifest Stub (Status: planned)
-    User->>CLI: Validate and Register Manifest
-    CLI->>CLI: Verify required fields
-    CLI-->>User: Registered in registry.json
+    participant CLI as "magere pack-goz1"
+    participant Grok as "magere-grok-process"
+    participant Disk as "output_dir"
+    participant Reg as "registry.json"
+
+    User->>CLI: pack-goz1 RECIPE [--registry] [--output-dir]
+    CLI->>Reg: lock REGISTRY.lock, load registry
+    CLI->>CLI: load recipe, resolve + validate source manifest, load dissect manifest
+    CLI->>Grok: run_quantize(config, dissect manifest)
+    Grok-->>CLI: GOZ1 bytes (placeholder payloads)
+    CLI->>Disk: write ID.goz1 and fsync
+    CLI->>Disk: read back, compare byte for byte, parse_pack
+    CLI->>Disk: write ID.manifest.json (generated_artifact.status: planned)
+    CLI->>Reg: register slug SOURCE_goz1 (replaces its own earlier entry)
+    CLI-->>User: report + SKELETON PACK notice
 ```
-[crates/magere-cli/src/main.rs:94-128](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/main.rs#L94-L128)
+
+The emitted `generated_artifact.source_lineage` now also records `dissect_manifest_path` and `dissect_manifest_checksum` (the dissect manifest decides the tensor table), and both fields are in `schemas/model_manifest.schema.json`. `tensor_summary` is counted from the written file, with preserve-tier tensors counted in `f16_count`.
+
+Sources: [crates/magere-cli/src/pack/mod.rs](https://github.com/rmems/magere-brug/blob/80e3eecd3f36dea9e4c7a07b7e89326ea9afbfad/crates/magere-cli/src/pack/mod.rs), [crates/magere-cli/src/pack/emit.rs](https://github.com/rmems/magere-brug/blob/80e3eecd3f36dea9e4c7a07b7e89326ea9afbfad/crates/magere-cli/src/pack/emit.rs), [crates/magere-cli/src/manifest.rs:106-121](https://github.com/rmems/magere-brug/blob/80e3eecd3f36dea9e4c7a07b7e89326ea9afbfad/crates/magere-cli/src/manifest.rs#L106-L121), [docs/ARCHITECTURE.md](https://github.com/rmems/magere-brug/blob/80e3eecd3f36dea9e4c7a07b7e89326ea9afbfad/docs/ARCHITECTURE.md)
 
 ## Experimental Metadata (SAAQ)
 
@@ -141,6 +148,6 @@ The following files were used as context for generating this wiki page:
 
 ---
 
-*Last updated: 2026-10-15*
+*Last updated: 2026-10-16*
 *Updated by: Wiki Keeper (Grok Bot), written from the code*
-*Sources: package tip `710b50b` (main @ 0.1.0). Page body first mirrored from the Cubic AI Wiki export (`rmems-magere-brug-wiki-v1.md`); statements re-checked and source links pinned to `710b50b`.*
+*Sources: package tip `80e3eec` (main @ 0.1.0; pack flow from PR #23). Page body first mirrored from the Cubic AI Wiki export (`rmems-magere-brug-wiki-v1.md`); statements re-checked and source links pinned to `710b50b`.*

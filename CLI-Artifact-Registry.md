@@ -23,9 +23,10 @@ classDiagram
     class ArtifactRegistry {
         +u32 version
         +HashMap models
-        +register(Manifest)
+        +register_at(Manifest, Option path)
         +register_or_update(Manifest) bool
         +lookup(slug)
+        +lookup_by_manifest_id(id)
         +to_json_pretty()
     }
     class RegistryEntry {
@@ -35,6 +36,7 @@ classDiagram
         +String status
         +String registered_at
         +Option notes
+        +Option manifest_path
     }
     class Manifest {
         +Metadata metadata
@@ -51,7 +53,7 @@ Sources: [crates/magere-cli/src/registry.rs:6-23](https://github.com/rmems/mager
 
 ## Command Line Interface
 
-The `magere` CLI has four manifest commands that touch the registry and its manifests (plus `run-saaq` and `recipe`, covered on [SAAQ Runner](SAAQ-Runner) and [Recipe Pipeline](Recipe-Pipeline)).
+The `magere` CLI has four manifest commands that touch the registry and its manifests (plus `run-saaq`, `recipe`, and `pack-goz1`, covered on [SAAQ Runner](SAAQ-Runner), [Recipe Pipeline](Recipe-Pipeline), and [GOZ1 Manifests](GOZ1-Manifests)).
 
 | Command | Argument | Description |
 | :--- | :--- | :--- |
@@ -59,13 +61,14 @@ The `magere` CLI has four manifest commands that touch the registry and its mani
 | `register` | `<FILE> [--registry PATH]` | Enrolls a model into the artifact registry, ensuring no slug collisions. |
 | `inspect` | `<FILE>` | Outputs a human-readable summary of the manifest's contents. |
 | `verify` | `<FILE> <SHA256>` | Verifies the physical integrity of an artifact file using SHA256. |
+| `pack-goz1` | `<RECIPE> [-r/--registry PATH] [-o/--output-dir PATH]` | Writes a skeleton GOZ1 pack and its manifest, then registers it under `<source slug>_goz1`, replacing its own earlier entry on re-run. Holds an exclusive `<registry>.lock` for the whole run. |
 | `recipe apply` | `<FILE> [-r/--registry PATH]` | For `register` recipes: upserts via `register_or_update` (idempotent replay), copies the manifest and writes a combine-for-AI handoff. See [Recipe Pipeline](Recipe-Pipeline). |
 
-Sources: [crates/magere-cli/src/main.rs:21-54](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/main.rs#L21-L54)
+Sources: [crates/magere-cli/src/main.rs:22-84](https://github.com/rmems/magere-brug/blob/80e3eecd3f36dea9e4c7a07b7e89326ea9afbfad/crates/magere-cli/src/main.rs#L22-L84), [crates/magere-cli/src/pack/registry_lock.rs](https://github.com/rmems/magere-brug/blob/80e3eecd3f36dea9e4c7a07b7e89326ea9afbfad/crates/magere-cli/src/pack/registry_lock.rs)
 
 ### Registration Workflow
 
-`magere register` uses `ArtifactRegistry::register`, which refuses an existing slug. `magere recipe apply` on a `register` recipe uses `register_or_update` instead: it replaces the entry for an existing slug, keeps `registered_at` when the `manifest_id` is unchanged, and the recipe path refuses to move a `manifest_id` that is already registered to a different slug. The registry is then written atomically (temp file + persist).
+`magere register` uses `ArtifactRegistry::register_at`, which refuses an existing slug and, since PR #23 (`80e3eec`), stores the manifest file path on the entry as `manifest_path`. `pack-goz1` uses that field to resolve `inputs.source_manifest` given as a registry slug or `manifest_id` (`lookup` or `lookup_by_manifest_id`); an entry without `manifest_path` must be re-registered first. `magere recipe apply` on a `register` recipe uses `register_or_update` instead: it replaces the entry for an existing slug, keeps `registered_at` when the `manifest_id` is unchanged, and the recipe path refuses to move a `manifest_id` that is already registered to a different slug. The registry is then written atomically (temp file + persist).
 
 When a user runs `magere register`, the CLI performs a validation check before updating the persistent `registry.json` file.
 
@@ -150,6 +153,6 @@ The following files were used as context for generating this wiki page:
 
 ---
 
-*Last updated: 2026-10-15*
+*Last updated: 2026-10-16*
 *Updated by: Wiki Keeper (Grok Bot), written from the code*
-*Sources: package tip `710b50b` (main @ 0.1.0). Page body first mirrored from the Cubic AI Wiki export (`rmems-magere-brug-wiki-v1.md`); statements re-checked and source links pinned to `710b50b`.*
+*Sources: package tip `80e3eec` (main @ 0.1.0; PR #23 pack-goz1). Page body first mirrored from the Cubic AI Wiki export (`rmems-magere-brug-wiki-v1.md`); statements re-checked and source links pinned to `710b50b`.*

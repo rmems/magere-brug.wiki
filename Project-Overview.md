@@ -104,7 +104,7 @@ Sources: [crates/magere-corinth-core/src/projector.rs:11-20](https://github.com/
 
 ## Quantization Orchestration
 
-Python scripts validate configs and inspect artifacts; the Rust `magere` CLI runs recipes and SAAQ validation. GOZ1 packing is not executable yet (issue #19). (The `AWQOrchestrator` for AWQ quantization experiments was removed along with the whole AWQ path; see [AWQ Quantization Script](AWQ-Quantization-Script).)
+Python scripts validate configs and inspect artifacts; the Rust `magere` CLI runs recipes and SAAQ validation. GOZ1 packing runs through `magere pack-goz1` since PR #23 (`80e3eec`), but the packer still writes placeholder payloads, so its output is a GOZ1 shell with `status: planned`, not a usable checkpoint. (The `AWQOrchestrator` for AWQ quantization experiments was removed along with the whole AWQ path; see [AWQ Quantization Script](AWQ-Quantization-Script).)
 
 ### Quantization Parameters
 The system tracks several key quantization parameters defined in the manifest and managed by the scripts:
@@ -141,6 +141,6 @@ The following files were used as context for generating this wiki page:
 
 ---
 
-*Last updated: 2026-10-15*
+*Last updated: 2026-10-16*
 *Updated by: Wiki Keeper (Grok Bot), written from the code*
-*Sources: package tip `710b50b` (main @ 0.1.0). Page body first mirrored from the Cubic AI Wiki export (`rmems-magere-brug-wiki-v1.md`); statements re-checked and source links pinned to `710b50b`.*
+*Sources: package tip `80e3eec` (main @ 0.1.0; pack-goz1 note from PR #23). Page body first mirrored from the Cubic AI Wiki export (`rmems-magere-brug-wiki-v1.md`); statements re-checked and source links pinned to `710b50b`.*

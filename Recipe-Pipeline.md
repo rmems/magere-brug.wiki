@@ -14,17 +14,19 @@ Sources: [crates/magere-cli/src/recipe/mod.rs:1-18](https://github.com/rmems/mag
 | `magere recipe inspect <FILE>` | Human-readable summary: inputs, outputs, lineage, calibration, handoff placeholders |
 | `magere recipe apply <FILE> [-r/--registry PATH]` | Validates again, then executes `register` or `saaq`. Other types fail with a message naming the owner |
 
+Pack recipes have their own command, `magere pack-goz1 <RECIPE>` (PR #23, `80e3eec`), documented on [GOZ1 Manifests](GOZ1-Manifests#running-a-pack-magere-pack-goz1).
+
 ## Recipe types and runners
 
-| `type` | Meaning | Runner at `710b50b` |
+| `type` | Meaning | Runner at `80e3eec` |
 |--------|---------|--------------------|
 | `register` | Record an existing source artifact (GGUF, safetensors, HF repo, local dir) without conversion | `magere recipe apply` (implemented) |
-| `goz1_pack` | Pack a source into a GOZ1 artifact | Not implemented. `apply` errors with "see issue #19 (magere pack-goz1)" |
-| `ternary_pack` | Ternary weight pack, normally emitted as GOZ1 | Not implemented. Same issue #19 error |
+| `goz1_pack` | Pack a source into a GOZ1 artifact | `magere pack-goz1` when the recipe has a `pack` block (skeleton payloads, `status: planned`). `recipe apply` refuses with "see issue #19 (magere pack-goz1)" |
+| `ternary_pack` | Ternary weight pack, normally emitted as GOZ1 | Same: `magere pack-goz1`; `recipe apply` refuses |
 | `gguf_export` | Optional conversion from safetensors / HF / local dir to GGUF | Placeholder. `apply` errors and tells you to `register` existing GGUF files instead |
 | `saaq` | SAAQ validation run | `magere run-saaq`, also reachable through `magere recipe apply` (see [SAAQ Runner](SAAQ-Runner)) |
 
-AWQ and GPTQ are not recipe types. The schema's `safe_string` pattern rejects those words in any free-text field, and `additionalProperties: false` refuses unknown keys.
+AWQ and GPTQ are not recipe types. The schema's `safe_string` pattern rejects those words in any free-text field, and `additionalProperties: false` refuses unknown keys. Since PR #23 the schema also has an optional top-level `pack` object (only on `goz1_pack` / `ternary_pack`, and only with `generated_format: "goz1"`), and `Recipe` carries it as an untyped `pack` field so validation accepts it.
 
 Sources: [mod.rs:84-104](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/recipe/mod.rs#L84-L104), [mod.rs:323-350](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/recipe/mod.rs#L323-L350), [mod.rs:382-395](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/recipe/mod.rs#L382-L395)
 
@@ -66,7 +68,7 @@ So a recipe in `configs/recipes/` can name `manifests/examples/olmoe-1b-7b-instr
 flowchart TD
     A["magere recipe apply FILE"] --> B["Recipe::validate (nulls, schema, semantics)"]
     B --> C{"type"}
-    C -->|"goz1_pack / ternary_pack"| X1["Error: see issue #19"]
+    C -->|"goz1_pack / ternary_pack"| X1["Error: use magere pack-goz1 (issue #19)"]
     C -->|"gguf_export"| X2["Error: placeholder, use register"]
     C -->|"saaq"| S["saaq::run_saaq_from_json (no --registry allowed)"]
     C -->|"register"| D["Resolve source_manifest and load it"]
@@ -113,7 +115,7 @@ Step by step ([apply.rs:22-96](https://github.com/rmems/magere-brug/blob/710b50b
 
 ## Checked-in examples
 
-All eight validate at `710b50b` (checked with `magere recipe validate`); `manifest-validate.yml` runs `magere recipe validate` over `configs/recipes/*.json` on every PR to `main`.
+All nine validate at `80e3eec` (checked with `magere recipe validate`); `manifest-validate.yml` runs `magere recipe validate` over `configs/recipes/*.json` on every PR to `main`.
 
 | File | `recipe_id` | Type | Source manifest |
 |------|-------------|------|-----------------|
@@ -123,12 +125,13 @@ All eight validate at `710b50b` (checked with `magere recipe validate`); `manife
 | `register-local-dir-example.json` | `grok-1-register-local-dir` | `register` | `grok-1-future-plan.json` (local_dir) |
 | `gguf-export-placeholder-example.json` | `redpajama-gguf-export-placeholder` | `gguf_export` | `redpajama-incite-7b-chat.json` |
 | `ternary-pack-goz1-example.json` | `redpajama-ternary-pack-goz1` | `ternary_pack` | `redpajama-incite-7b-chat.json` |
-| `goz1-ref-example.json` | `olmoe-goz1-ref-example` | `goz1_pack` | `goz1-pack-example.json` (safetensors) |
+| `ternary-pack-example.json` | `grok-1-ternary-pack-example` | `ternary_pack` (with `pack` block, runnable by `pack-goz1`) | `grok-1-future-plan.json` (local_dir) + `fixtures/grok-mini-dissect.json` |
+| `goz1-ref-example.json` | `olmoe-goz1-ref-example` | `goz1_pack` (reference only, no `pack` block) | `goz1-pack-example.json` (safetensors) |
 | `saaq-example.json` | `olmoe-saaq-example` | `saaq` | `olmoe-1b-7b-instruct.json` + `goz1_ref` `goz1-pack-example.json` |
 
 ## Tests
 
-Recipe tests live beside the module: `tests.rs` (21 tests), `tests_resolve.rs` (11), `tests_apply_register.rs` (13), `tests_apply_emit.rs` (10), `tests_apply_saaq.rs` (8), sharing fixtures from `test_support.rs`. `cargo test --workspace` passes at `710b50b` (160 `magere` binary tests, 31 corinth-core, 10 grok-process, 1 doctest).
+Recipe tests live beside the module: `tests.rs` (21 tests), `tests_resolve.rs` (11), `tests_apply_register.rs` (13), `tests_apply_emit.rs` (10), `tests_apply_saaq.rs` (8), sharing fixtures from `test_support.rs`. `cargo test --workspace` passes at `80e3eec` (204 `magere` binary tests, 31 corinth-core, 10 grok-process, 1 doctest). PR #23 added the pack tests under `crates/magere-cli/src/pack/tests/` (`happy.rs`, `reject.rs`, `verify.rs`).
 
 ## Related
 
@@ -136,6 +139,6 @@ Recipe tests live beside the module: `tests.rs` (21 tests), `tests_resolve.rs` (
 
 ---
 
-*Last updated: 2026-10-15*
+*Last updated: 2026-10-16*
 *Updated by: Wiki Keeper (Grok Bot), written from the code*
-*Sources: package tip `710b50b` (main @ 0.1.0)*
+*Sources: package tip `80e3eec` (main @ 0.1.0; PR #23 pack-goz1)*
