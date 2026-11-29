@@ -62,7 +62,7 @@ The `magere` CLI has four manifest commands that touch the registry and its mani
 | `inspect` | `<FILE>` | Outputs a human-readable summary of the manifest's contents. |
 | `verify` | `<FILE> <SHA256>` | Verifies the physical integrity of an artifact file using SHA256. |
 | `pack-goz1` | `<RECIPE> [-r/--registry PATH] [-o/--output-dir PATH]` | Writes a skeleton GOZ1 pack and its manifest, then registers it under `<source slug>_goz1`, replacing its own earlier entry on re-run. Holds an exclusive `<registry>.lock` for the whole run. |
-| `recipe apply` | `<FILE> [-r/--registry PATH]` | For `register` recipes: upserts via `register_or_update` (idempotent replay), copies the manifest and writes a combine-for-AI handoff. See [Recipe Pipeline](Recipe-Pipeline). |
+| `recipe apply` | `<FILE> [-r/--registry PATH]` | For `register` recipes: upserts via `register_or_update` (idempotent replay), copies the manifest and writes a peira handoff. See [Recipe Pipeline](Recipe-Pipeline). |
 
 Sources: [crates/magere-cli/src/main.rs:22-84](https://github.com/rmems/magere-brug/blob/80e3eecd3f36dea9e4c7a07b7e89326ea9afbfad/crates/magere-cli/src/main.rs#L22-L84), [crates/magere-cli/src/pack/registry_lock.rs](https://github.com/rmems/magere-brug/blob/80e3eecd3f36dea9e4c7a07b7e89326ea9afbfad/crates/magere-cli/src/pack/registry_lock.rs)
 

@@ -21,7 +21,7 @@
 
 ## Mission
 
-Owns the artifact registry, SAAQ recipes, calibration config, experiment run logs and handoff files, and CPU-only SNN validation. Does **not** own CUDA neuromorphic kernels (`myelin-accelerator`), benchmark scoring (`combine-for-AI`), general training (`agoge-forger`), or Grok-family checkpoint analysis (`xai-dissect`).
+Magere owns evaluation of selected SAAQ quantization experiments through experiment recipes, input and output manifests, calibration, CPU-only SNN validation, and experiment records. Peira can consume the handoff for benchmark runs, scoring, and reports.
 
 ---
 

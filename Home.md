@@ -2,6 +2,8 @@
 
 # magere-brug
 
+**Magere is the SAAQ lab for evaluating selected MoE/SNN quantization experiments.** It owns experiment recipes, calibration, artifact provenance, run records, and CPU-only SNN validation.
+
 [![DeepWiki](https://deepwiki.com/badge.svg)](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/magere-brug?branch=main)
 
 **Spiking Adaptive Activity Quantization (SAAQ) lab** for selected MoE/SNN experiments: artifact registry, model manifests, pipeline recipes, and CPU-only SNN validation. Not a training framework (see `rmems/agoge-forger`) and no CUDA kernels (see `myelin-accelerator`).
@@ -19,7 +21,7 @@
 
 ### Earlier (refresh to `710b50b`)
 
-- **Recipe pipeline (PR #25, `9bff4ff`)** — `magere recipe validate|inspect|apply`, an embedded `schemas/recipe.schema.json`, a `register` runner that writes the registry atomically and emits `manifests/<id>.json` + a combine-for-AI handoff, `saaq` apply via `run-saaq`, and eight checked-in example recipes. See [Recipe Pipeline](Recipe-Pipeline).
+- **Recipe pipeline (PR #25, `9bff4ff`)** — `magere recipe validate|inspect|apply`, an embedded `schemas/recipe.schema.json`, a `register` runner that writes the registry atomically and emits `manifests/<id>.json` + a peira handoff, `saaq` apply via `run-saaq`, and eight checked-in example recipes. See [Recipe Pipeline](Recipe-Pipeline).
 - **Truncated golden-ratio seed kept (PR #22, `710b50b`)** — the projector's `GOLDEN_RATIO_FRAC = 1.618_034` now carries `#[allow(clippy::approx_constant)]` so `cargo clippy -D warnings` stays green on newer stable.
 
 ## Quick start
@@ -98,7 +100,7 @@ cargo run --bin magere -- pack-goz1 configs/recipes/ternary-pack-example.json   
 - [corinth-canal](https://github.com/rmems/corinth-canal) — reference SAAQ implementation
 - [agoge-forger](https://github.com/rmems/agoge-forger) — model-training forge
 - [myelin-accelerator](https://github.com/rmems/myelin-accelerator) — CUDA neuromorphic kernels
-- [combine-for-AI](https://github.com/rmems/combine-for-AI) — benchmark harness that consumes the handoff files
+- [peira](https://github.com/rmems/peira) — benchmark harness that consumes the handoff files
 - [xai-dissect](https://github.com/rmems/xai-dissect) — Grok-family checkpoint analysis
 
 ---
@@ -113,3 +115,5 @@ cargo run --bin magere -- pack-goz1 configs/recipes/ternary-pack-example.json   
 - [Repository revision reviewed](https://github.com/rmems/magere-brug/tree/dffe7ab93acc779f30da04e5d81ac75e46fbcf74)
 
 *Wiki updates by Codex (OpenAI).*
+
+[Magere experiment scope](https://github.com/rmems/magere-brug/blob/dffe7ab93acc779f30da04e5d81ac75e46fbcf74/README.md) | [Peira handoff consumer](https://github.com/rmems/peira/blob/03404fc31df26e2d2daffc561ee7a9975cf7d016/README.md)

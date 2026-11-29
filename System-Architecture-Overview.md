@@ -62,10 +62,10 @@ flowchart TD
     T -->|"gguf_export"| GE["placeholder"]
     SAAQ --> CORE["magere-corinth-core pipeline"]
     CORE --> OUT["latent_telemetry.csv + run_manifest.json"]
-    REG --> H["combine-for-AI handoff (magere-brug/combine-for-ai-handoff/1)"]
+    REG --> H["peira handoff (magere-brug/combine-for-ai-handoff/1)"]
 ```
 
-The primary path the docs describe is **packable source → ternary pack (`magere-grok-process`) → GOZ1 → SAAQ (`magere-corinth-core`) → handoff (`combine-for-AI`)**. At `80e3eec` the pack step runs through `magere pack-goz1`, but `run_quantize` still emits placeholder payloads, so the output is a structurally valid GOZ1 shell, not a checkpoint (see [GOZ1 Manifests](GOZ1-Manifests)). The SAAQ step runs on telemetry, not on weights.
+The primary path the docs describe is **packable source → ternary pack (`magere-grok-process`) → GOZ1 → SAAQ (`magere-corinth-core`) → handoff (`peira`)**. At `80e3eec` the pack step runs through `magere pack-goz1`, but `run_quantize` still emits placeholder payloads, so the output is a structurally valid GOZ1 shell, not a checkpoint (see [GOZ1 Manifests](GOZ1-Manifests)). The SAAQ step runs on telemetry, not on weights.
 
 ## SAAQ validation pipeline (per tick)
 

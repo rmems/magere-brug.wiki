@@ -13,7 +13,7 @@ The "SAAQ Lab" boundaries define specific ownership of components involved in th
 ### In-Scope Components
 The following modules and tasks are natively owned by `magere-brug`:
 *   **Model Manifests and Artifact Registry**: Managed via `crates/magere-cli`, this system tracks model metadata, source artifacts (safetensors, GGUF), and generated quantization artifacts.
-*   **SAAQ Recipes**: Configuration and tracking for quantization experiments, including calibration datasets and per-run handoff files.
+*   **Quantization experiment evaluation**: SAAQ recipes capture calibration inputs and per-run evidence. CPU validation and the artifact registry support reproducible comparisons.
 *   **CPU-only SNN Validation**: Handled by `crates/magere-corinth-core`, providing a pipeline for deterministic spike patterns and latent activity calibration.
 *   **Calibration Logic**: Implementation of SAAQ update rules (e.g., `LegacyV1_0` and `SaaqV1_5SqrtRate`) used to fit candidate laws for quantization.
 
@@ -23,7 +23,7 @@ Sources: [AGENTS.md:12-18](https://github.com/rmems/magere-brug/blob/710b50b229d
 To maintain technical focus, the following are explicitly excluded from the `magere-brug` repository:
 *   **CUDA Kernels**: High-performance neuromorphic inference kernels for Blackwell/GPU hardware reside in `myelin-accelerator`.
 *   **General Model Training**: Training loops, loss functions, and optimizers are owned by `rmems/agoge-forger`.
-*   **Benchmark Scoring**: The neutral harness for scoring quantization experiments is in `combine-for-AI`.
+*   **Downstream benchmark scoring**: Peira can consume Magere handoff files and produce benchmark metrics and reports.
 *   **Static Analysis**: Checkpoint analysis for specific families (like Grok) is managed by `xai-dissect`.
 
 Sources: [AGENTS.md:20-25](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/AGENTS.md#L20-L25), [README.md:16-21](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/README.md#L16-L21)
@@ -110,7 +110,7 @@ graph TD
     Forger[agoge-forger] -- Model Training --> Brug
     Dissect[xai-dissect] -- Static Analysis --> Brug
     Accel[myelin-accelerator] -- CUDA Kernels --> Brug
-    Bench[combine-for-AI] -- Benchmark Scoring --> Brug
+    Brug -- Evaluation handoff --> Bench[peira]
 ```
 
 Technical constraints enforce that `magere-brug` must not introduce training-loop concepts (loss functions, dataloaders) unless specifically scoped as a bridge to `agoge-forger`.

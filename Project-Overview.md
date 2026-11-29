@@ -17,7 +17,7 @@ The project is structured as a collection of Rust crates and Python helper scrip
 | **Manifest System** | Defines and validates the structure of model quantization metadata. | `schemas/model_manifest.schema.json`, `crates/magere-cli/src/manifest.rs` |
 | **CLI & Registry** | Provides tools for registering models, validating manifests, and verifying checksums. | `crates/magere-cli/src/main.rs`, `crates/magere-cli/src/registry.rs` |
 | **Corinth Core** | CPU-only SNN validation pipeline, including the Spike-to-expert Projector. | `crates/magere-corinth-core/src/projector.rs`, `crates/magere-corinth-core/src/types.rs` |
-| **Recipe Pipeline** | `magere recipe validate\|inspect\|apply`: schema + semantic validation, `register` runner with combine-for-AI handoff. | `crates/magere-cli/src/recipe/`, `schemas/recipe.schema.json` |
+| **Recipe Pipeline** | `magere recipe validate\|inspect\|apply`: schema + semantic validation, `register` runner with peira handoff. | `crates/magere-cli/src/recipe/`, `schemas/recipe.schema.json` |
 | **SAAQ Runner** | Recipe-driven SAAQ validation (`magere run-saaq`). | `crates/magere-cli/src/saaq.rs` |
 
 Sources: [README.md:10-16](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/README.md#L10-L16), [AGENTS.md:11-17](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/AGENTS.md#L11-L17), [crates/magere-cli/src/main.rs:17-53](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/main.rs#L17-L53)

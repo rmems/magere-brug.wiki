@@ -21,7 +21,7 @@ Sources: [AGENTS.md:12-19](https://github.com/rmems/magere-brug/blob/710b50b229d
 ### Out-of-Scope Responsibilities
 Developers should avoid implementing the following within this repository:
 *   **CUDA Kernels**: Live in `myelin-accelerator`.
-*   **Benchmark Scoring**: Handled by `combine-for-AI`.
+*   **Downstream benchmark scoring**: Peira can consume Magere handoff files and produce benchmark metrics and reports.
 *   **Model Training**: General training logic belongs in `rmems/agoge-forger`.
 *   **Static Analysis**: Grok-specific checkpoint dissection is handled by `xai-dissect`.
 

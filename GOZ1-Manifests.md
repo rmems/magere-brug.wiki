@@ -4,7 +4,7 @@
 
 ## The primary path
 
-**packable source → ternary pack (`magere-grok-process`) → GOZ1 → SAAQ (`magere-corinth-core`) → handoff (`combine-for-AI`).** AWQ and GPTQ were removed from the repo and are not supported.
+**packable source → ternary pack (`magere-grok-process`) → GOZ1 → SAAQ (`magere-corinth-core`) → handoff (`peira`).** AWQ and GPTQ were removed from the repo and are not supported.
 
 ## Manifest representation
 

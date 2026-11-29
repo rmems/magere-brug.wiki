@@ -80,7 +80,7 @@ flowchart TD
     H --> I["Emit base dir: outputs.output_dir, else registry parent, else ."]
     I --> J["Reject symlinks and aliased paths"]
     J --> K["Write manifests/ID.json (byte copy)"]
-    K --> L["Write handoff/ID.json (combine-for-AI)"]
+    K --> L["Write handoff/ID.json (peira)"]
     L --> M["Write registry atomically (temp file + persist)"]
 ```
 
@@ -92,7 +92,7 @@ Step by step ([apply.rs:22-96](https://github.com/rmems/magere-brug/blob/710b50b
 4. Registry: `--registry` wins over `outputs.registry_path`, which wins over `registry.json` in the working directory. `ArtifactRegistry::register_or_update` replaces an existing slug, keeps `registered_at` when the `manifest_id` is unchanged, and refuses to move a `manifest_id` that already belongs to another slug ([apply.rs:172-186](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/recipe/apply.rs#L172-L186), [registry.rs:56-79](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/registry.rs#L56-L79)).
 5. Output tree: base is `outputs.output_dir`, else the registry file's parent directory, else `.`. Symlinked path components are rejected, and the registry, source manifest, emitted manifest and handoff may not alias the same file (except an in-place re-emit of the source manifest) ([apply_emit.rs](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/recipe/apply_emit.rs)).
 6. `<base>/manifests/<manifest_id>.json` is a byte-for-byte copy of the source manifest.
-7. `<base>/handoff/<manifest_id>.json` is the combine-for-AI handoff ([apply.rs:253-278](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/recipe/apply.rs#L253-L278)):
+7. `<base>/handoff/<manifest_id>.json` is the peira handoff ([apply.rs:253-278](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-cli/src/recipe/apply.rs#L253-L278)):
 
 ```json
 {
@@ -106,6 +106,8 @@ Step by step ([apply.rs:22-96](https://github.com/rmems/magere-brug/blob/710b50b
   "kernel_placeholders": ["ternary", "binary", "saaq"]
 }
 ```
+
+The checked-in Peira handoff still uses the schema identifier `magere-brug/combine-for-ai-handoff/1` and the legacy recipe key `handoff.combine_for_ai`. Keep these literal identifiers when constructing or consuming a handoff. [Handoff writer](https://github.com/rmems/magere-brug/blob/dffe7ab93acc779f30da04e5d81ac75e46fbcf74/crates/magere-cli/src/recipe/apply.rs)
 
 `benchmark_linkage.status` comes from `handoff.combine_for_ai` when the recipe declares it (a disabled target reports `placeholder`), otherwise from the manifest's `benchmark_linkage.status`, otherwise `pending`.
 
