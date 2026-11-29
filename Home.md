@@ -1,6 +1,8 @@
-![magere-brug banner](images/banner.jpg)
-
 # magere-brug
+
+![A slender engineering bridge linking stacked artifact blocks on one side to tagged recipe folders on the other](assets/wiki-cover.png)
+
+*Wiki cover illustration by Codex (OpenAI).*
 
 **Magere is the SAAQ lab for evaluating selected MoE/SNN quantization experiments.** It owns experiment recipes, calibration, artifact provenance, run records, and CPU-only SNN validation.
 
