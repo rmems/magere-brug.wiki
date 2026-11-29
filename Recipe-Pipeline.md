@@ -140,5 +140,10 @@ Recipe tests live beside the module: `tests.rs` (21 tests), `tests_resolve.rs` (
 ---
 
 *Last updated: 2026-10-16*
-*Updated by: Wiki Keeper (Grok Bot), written from the code*
 *Sources: package tip `80e3eec` (main @ 0.1.0; PR #23 pack-goz1)*
+
+## Shared recipe and registry handling
+
+The CLI shares recipe document and registry admission code across `pack-goz1`, `register`, and `recipe apply`. Input and registry behavior should be read from that common path, with output and verification described by each command. The `magere-grok-process` crate is dual-licensed Apache-2.0 OR MIT. The old Docker packaging and Vultr smoke workflows were removed.
+
+[crates/magere-cli/src/pack/recipe.rs](https://github.com/rmems/magere-brug/blob/dffe7ab93acc779f30da04e5d81ac75e46fbcf74/crates/magere-cli/src/pack/recipe.rs) | [crates/magere-cli/src/recipe/apply.rs](https://github.com/rmems/magere-brug/blob/dffe7ab93acc779f30da04e5d81ac75e46fbcf74/crates/magere-cli/src/recipe/apply.rs) | [crates/magere-grok-process/Cargo.toml](https://github.com/rmems/magere-brug/blob/dffe7ab93acc779f30da04e5d81ac75e46fbcf74/crates/magere-grok-process/Cargo.toml)

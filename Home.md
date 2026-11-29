@@ -15,7 +15,7 @@
 
 ## What changed since the last wiki refresh (`710b50b`)
 
-- **`magere pack-goz1` (PR #23, `80e3eec`, closes issue #19)** — runs a `goz1_pack` / `ternary_pack` recipe that carries a new `pack` block: recipe → `QuantizeConfig` → `magere-grok-process` `run_quantize` → GOZ1 file → byte-for-byte read-back and re-parse → emitted manifest → registry. The packer is still a skeleton (4-byte placeholder payloads), so the emitted `generated_artifact.status` is `planned`, never `success`. `magere-cli` now links the GPL-3.0-or-later `magere-grok-process`. See [GOZ1 Manifests](GOZ1-Manifests#running-a-pack-magere-pack-goz1).
+- **`magere pack-goz1` (PR #23, `80e3eec`, closes issue #19)** — runs a `goz1_pack` / `ternary_pack` recipe that carries a new `pack` block: recipe → `QuantizeConfig` → `magere-grok-process` `run_quantize` → GOZ1 file → byte-for-byte read-back and re-parse → emitted manifest → registry. The packer is still a skeleton (4-byte placeholder payloads), so the emitted `generated_artifact.status` is `planned`, never `success`. `magere-grok-process` now uses Apache-2.0 OR MIT. See [GOZ1 Manifests](GOZ1-Manifests#running-a-pack-magere-pack-goz1).
 
 ### Earlier (refresh to `710b50b`)
 
@@ -91,7 +91,7 @@ cargo run --bin magere -- pack-goz1 configs/recipes/ternary-pack-example.json   
 - [Configuration Validation Pipeline](Configuration-Validation-Pipeline)
 - [Python Test Suite](Python-Test-Suite)
 - [Rust CI, Linting, and Testing](Rust-CI-Linting-and-Testing)
-- [Docker Infrastructure](Docker-Infrastructure)
+- [Retired Docker packaging](Docker-Infrastructure)
 
 ## Related
 
@@ -104,5 +104,12 @@ cargo run --bin magere -- pack-goz1 configs/recipes/ternary-pack-example.json   
 ---
 
 *Last updated: 2026-10-16*
-*Updated by: Wiki Keeper (Grok Bot), written from the code*
 *Sources: package tip `80e3eec` (main @ 0.1.0). The pack-goz1 changes (System Architecture Overview, Recipe Pipeline, GOZ1 Manifests, CLI Artifact Registry, Model Manifest JSON Schema) are checked against `80e3eec`; other pages were last re-checked against `710b50b`. Most page bodies were first mirrored from the Cubic AI Wiki export (`rmems-magere-brug-wiki-v1.md`) and have been re-checked against `710b50b`; source links are pinned to `710b50b`.*
+
+## Latest documentation refresh
+
+- [Shared recipe and registry handling](Recipe-Pipeline#shared-recipe-and-registry-handling)
+- [Devin DeepWiki](https://app.devin.ai/org/your-organization-d33af45a/wiki/rmems/magere-brug?branch=main)
+- [Repository revision reviewed](https://github.com/rmems/magere-brug/tree/dffe7ab93acc779f30da04e5d81ac75e46fbcf74)
+
+*Wiki updates by Codex (OpenAI).*

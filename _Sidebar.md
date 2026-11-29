@@ -34,8 +34,7 @@
 - [Configuration Validation Pipeline](Configuration-Validation-Pipeline)
 - [Python Test Suite](Python-Test-Suite)
 - [Rust CI, Linting, and Testing](Rust-CI-Linting-and-Testing)
-- [Docker Infrastructure](Docker-Infrastructure)
+- [Retired Docker packaging](Docker-Infrastructure)
 
 ---
-*Wiki Keeper (Grok Bot)*
 *tip `710b50b`*

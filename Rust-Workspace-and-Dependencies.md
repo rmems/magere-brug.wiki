@@ -105,7 +105,7 @@ Contains the "Proven CPU-only SNN pipeline components." This module is responsib
 Sources: [crates/magere-corinth-core/Cargo.toml:1-6](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-corinth-core/Cargo.toml#L1-L6), [AGENTS.md:16-20](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/AGENTS.md#L16-L20)
 
 ### magere-grok-process (Library Crate)
-A specialized engine for Grok-1 quantization. It follows the `GPL-3.0-or-later` license, distinguishing it from the Apache/MIT license used by the rest of the workspace.
+A specialized engine for Grok-1 quantization. It is dual-licensed Apache-2.0 OR MIT.
 Sources: [crates/magere-grok-process/Cargo.toml:1-6](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/crates/magere-grok-process/Cargo.toml#L1-L6)
 
 ## Summary of Rust Tooling
@@ -116,7 +116,6 @@ The project enforces code quality through standard Rust tooling as defined in th
 *   `cargo test`: Executes the test suite across all workspace members.
 
 Sources: [AGENTS.md:40-44](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/AGENTS.md#L40-L44), [README.md:27-30](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/README.md#L27-L30)
-
 
 ## Backend Systems
 
@@ -136,9 +135,7 @@ The following files were used as context for generating this wiki page:
 - [AGENTS.md](https://github.com/rmems/magere-brug/blob/710b50b229de4b92809e3a5c9fca67fc90cbc209/AGENTS.md)
 </details>
 
-
 ---
 
 *Last updated: 2026-10-15*
-*Updated by: Wiki Keeper (Grok Bot), written from the code*
 *Sources: package tip `710b50b` (main @ 0.1.0). Page body first mirrored from the Cubic AI Wiki export (`rmems-magere-brug-wiki-v1.md`); statements re-checked and source links pinned to `710b50b`.*

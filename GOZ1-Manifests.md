@@ -77,12 +77,11 @@ flowchart TD
 
 **Skeleton caveat.** `run_quantize` still writes a 4-byte placeholder payload with shape `[1, 1]` for every tensor. The output is a structurally valid GOZ1 shell, not a checkpoint. So the emitted `generated_artifact.status` is `planned` (never `success`), the full notice (`SKELETON_NOTICE`) is copied into `metadata.description`, the CLI prints it on every run, and `magere inspect` now prints the description last. Checked on `80e3eec`: the shipped example writes a 398-byte pack with 6 tensors (3 ternary, 3 f16/preserve) and registers it as `grok_1_future_goz1`.
 
-**Licensing.** This made `magere-cli` link `magere-grok-process`, which is GPL-3.0-or-later. PR #23 asks for an explicit decision before the binary ships in a release or Docker image; none is recorded in the repo yet.
+**Licensing.** The pack CLI links `magere-grok-process`, which is dual-licensed Apache-2.0 OR MIT.
 
 Sources: [crates/magere-cli/src/pack/mod.rs](https://github.com/rmems/magere-brug/blob/80e3eecd3f36dea9e4c7a07b7e89326ea9afbfad/crates/magere-cli/src/pack/mod.rs), [crates/magere-cli/src/pack/recipe.rs](https://github.com/rmems/magere-brug/blob/80e3eecd3f36dea9e4c7a07b7e89326ea9afbfad/crates/magere-cli/src/pack/recipe.rs), [crates/magere-cli/src/pack/paths.rs:54-116](https://github.com/rmems/magere-brug/blob/80e3eecd3f36dea9e4c7a07b7e89326ea9afbfad/crates/magere-cli/src/pack/paths.rs#L54-L116), [schemas/recipe.schema.json](https://github.com/rmems/magere-brug/blob/80e3eecd3f36dea9e4c7a07b7e89326ea9afbfad/schemas/recipe.schema.json), [configs/recipes/ternary-pack-example.json](https://github.com/rmems/magere-brug/blob/80e3eecd3f36dea9e4c7a07b7e89326ea9afbfad/configs/recipes/ternary-pack-example.json), [docs/ARCHITECTURE.md](https://github.com/rmems/magere-brug/blob/80e3eecd3f36dea9e4c7a07b7e89326ea9afbfad/docs/ARCHITECTURE.md)
 
 ---
 
 *Last updated: 2026-10-16*
-*Updated by: Wiki Keeper (Grok Bot), written from the code*
 *Sources: package tip `80e3eec` (main @ 0.1.0; PR #23 pack-goz1)*

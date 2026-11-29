@@ -6,13 +6,13 @@ Sources: [README.md:1-24](https://github.com/rmems/magere-brug/blob/710b50b229de
 
 ## Workspace at a glance
 
-A Cargo workspace (`members = ["crates/*"]`, `resolver = "3"`, edition 2024, version 0.1.0). There is no `rust-toolchain` file and no `rust-version`; CI uses floating `dtolnay/rust-toolchain@stable` and the Dockerfile builds on `rust:latest`.
+A Cargo workspace (`members = ["crates/*"]`, `resolver = "3"`, edition 2024, version 0.1.0). See [Rust CI, linting, and testing](Rust-CI-Linting-and-Testing) for the development checks.
 
 | Crate | Kind | License | Role |
 |-------|------|---------|------|
-| `magere-cli` | binary `magere` | none declared in its `Cargo.toml` (links the GPL crate below since PR #23) | Manifest validate/inspect/register/verify, recipe validate/inspect/apply, `run-saaq`, `pack-goz1` |
+| `magere-cli` | binary `magere` | Apache-2.0 OR MIT | Manifest validate/inspect/register/verify, recipe validate/inspect/apply, `run-saaq`, `pack-goz1` |
 | `magere-corinth-core` | library | Apache-2.0 OR MIT | CPU-only SNN pipeline: `TelemetryEncoder`, `TelemetryFunnel`, `SparseGifHiddenLayer`, `Projector`, `SnnLatentCalibrator` |
-| `magere-grok-process` | library | **GPL-3.0-or-later** | Grok-1 GOZ1 layout, ternary/F16 quantisers, `DissectManifest` parsing. `run_quantize` is still a skeleton |
+| `magere-grok-process` | library | **Apache-2.0 OR MIT** | Grok-1 GOZ1 layout, ternary/F16 quantisers, `DissectManifest` parsing. `run_quantize` is still a skeleton |
 | `magere-bridge` | binary | none declared | Stub: `main` prints `Hello, world!` (see [magere-bridge](magere-bridge-Application-Entrypoint)) |
 
 Python helpers in `scripts/` cover safetensors/GGUF inspection and config validation (see [Python Test Suite](Python-Test-Suite)).
@@ -21,12 +21,12 @@ Sources: [Cargo.toml](https://github.com/rmems/magere-brug/blob/710b50b229de4b92
 
 ## Crate dependencies
 
-Two in-workspace edges exist: `magere-cli` depends on `magere-corinth-core` (SAAQ runner) and, since PR #23 (`80e3eec`), on `magere-grok-process` (the `pack-goz1` runner in `crates/magere-cli/src/pack/`). `magere-grok-process` is GPL-3.0-or-later while the workspace root and `magere-corinth-core` are `Apache-2.0 OR MIT`, so the distributed `magere` binary now links GPL code. PR #23 flags this as needing an explicit licensing decision before a release or Docker image ships; no decision is recorded in the repo yet ([crates/magere-cli/Cargo.toml](https://github.com/rmems/magere-brug/blob/80e3eecd3f36dea9e4c7a07b7e89326ea9afbfad/crates/magere-cli/Cargo.toml)).
+The CLI depends on `magere-corinth-core` for the SAAQ runner and on `magere-grok-process` for `pack-goz1`. Both libraries use Apache-2.0 OR MIT.
 
 ```mermaid
 flowchart LR
     CLI["magere-cli (bin: magere)"] -->|"path dep"| CORE["magere-corinth-core"]
-    GROK["magere-grok-process (GPL-3.0-or-later)"]
+    GROK["magere-grok-process (Apache-2.0 OR MIT)"]
     BRIDGE["magere-bridge (stub)"]
     CLI -->|"path dep (pack-goz1)"| GROK
     SCHEMA["schemas/recipe.schema.json"] -->|"include_str! at build"| CLI
@@ -98,5 +98,4 @@ The projector's Xavier-style init uses a deliberately truncated golden-ratio lit
 ---
 
 *Last updated: 2026-10-16*
-*Updated by: Wiki Keeper (Grok Bot), written from the code*
 *Sources: package tip `80e3eec` (main @ 0.1.0; PR #23 pack-goz1). Rewritten from the code; the earlier Cubic-mirrored page showed a "Quantization Orchestrator" step that does not exist.*
